@@ -10,26 +10,42 @@ permissions:
 
 jobs:
   test:
+    name: test (${{ matrix.python-version }}, ${{ matrix.extras }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13"]
+        # "dev" = core only (no shapely/pyproj); "dev,area" = with the optional [area] extra
+        extras: ["dev", "dev,area"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install (only declared dependencies)
-        run: python -m pip install -e ".[dev]"
+        run: python -m pip install -e ".[${{ matrix.extras }}]"
       - name: Ruff (lint)
         run: ruff check .
       - name: Ruff (format)
         run: ruff format --check .
       - name: Mypy
         run: mypy
-      - name: Pytest
-        run: pytest -q
+      - name: Pytest (core only: stage-2 tests are skipped without the extra)
+        if: ${{ !contains(matrix.extras, 'area') }}
+        run: pytest -q -rs
+      - name: Pytest (with [area]: nothing may be skipped)
+        if: ${{ contains(matrix.extras, 'area') }}
+        shell: bash
+        env:
+          SFR_REQUIRE_AREA: "1"
+        run: |
+          set -o pipefail
+          pytest -q -rs | tee pytest.log
+          if grep -Eq "SKIPPED|skipped" pytest.log; then
+            echo "::error::tests were skipped in the [area] leg"; exit 1
+          fi
+          grep -E "^[0-9]+ passed" pytest.log
       - name: Check test data integrity and reference counts
         run: python tools/reference_counts.py tests/data/HPR_*.hpr
 
@@ -41,3 +57,10 @@ jobs:
         run: docker build -t sfr .
       - name: Run summary in container
         run: docker run --rm -v "$PWD/tests/data:/data:ro" sfr summary HPR_V0303_MaxiXT_0116_20240424.hpr
+      - name: Run area and verify in container (the image includes the [area] extra)
+        run: |
+          docker run --rm -v "$PWD/tests/data:/data:ro" -v "$PWD/examples:/ex:ro" sfr \
+            area HPR_V0303_MaxiXT_0116_20240424.hpr --out /tmp/area
+          docker run --rm -v "$PWD/tests/data:/data:ro" -v "$PWD/examples:/ex:ro" sfr \
+            verify HPR_V0303_MaxiXT_0116_20240424.hpr \
+            --area /ex/HPR_V0303_MaxiXT_0116_declared_area.geojson --out /tmp/verify || test $? -eq 1

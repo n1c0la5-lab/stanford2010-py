@@ -1,6 +1,8 @@
 """Read StanForD 2010 harvester files (``.hpr``, ``.hprz``)."""
 
 from .errors import (
+    StanfordAreaError,
+    StanfordAreaExtraError,
     StanfordError,
     StanfordFormatError,
     StanfordUnitError,
@@ -10,7 +12,7 @@ from .errors import (
 from .model import Coordinate, HarvestReport, Log, Machine, Product, SpeciesGroup, Stem, Units
 from .reader import parse_hpr, read_hpr
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Coordinate",
@@ -19,6 +21,8 @@ __all__ = [
     "Machine",
     "Product",
     "SpeciesGroup",
+    "StanfordAreaError",
+    "StanfordAreaExtraError",
     "StanfordError",
     "StanfordFormatError",
     "StanfordUnitError",

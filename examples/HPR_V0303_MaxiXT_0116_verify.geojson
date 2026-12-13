@@ -1,0 +1,83 @@
+{
+ "type": "FeatureCollection",
+ "stems_with_coordinate": 59,
+ "stems_without_coordinate": 0,
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2346665036,
+     60.9090089225
+    ]
+   },
+   "properties": {
+    "stem_key": "114873",
+    "file": "HPR_V0303_MaxiXT_0116_20240424.hpr",
+    "status": "outside",
+    "distance_m": 67.18,
+    "tolerance_m": 5.0,
+    "coordinate_source": "crane_tip",
+    "marker-color": "#c62828"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2346847547,
+     60.908977894
+    ]
+   },
+   "properties": {
+    "stem_key": "114874",
+    "file": "HPR_V0303_MaxiXT_0116_20240424.hpr",
+    "status": "outside",
+    "distance_m": 68.8,
+    "tolerance_m": 5.0,
+    "coordinate_source": "crane_tip",
+    "marker-color": "#c62828"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.234544071,
+     60.9089814495
+    ]
+   },
+   "properties": {
+    "stem_key": "114875",
+    "file": "HPR_V0303_MaxiXT_0116_20240424.hpr",
+    "status": "outside",
+    "distance_m": 61.27,
+    "tolerance_m": 5.0,
+    "coordinate_source": "crane_tip",
+    "marker-color": "#c62828"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2290471798,
+     60.909326647
+    ]
+   },
+   "properties": {
+    "stem_key": "114962",
+    "file": "HPR_V0303_MaxiXT_0116_20240424.hpr",
+    "status": "edge",
+    "distance_m": 2.75,
+    "tolerance_m": 5.0,
+    "coordinate_source": "crane_tip",
+    "marker-color": "#ef6c00"
+   }
+  }
+ ]
+}
