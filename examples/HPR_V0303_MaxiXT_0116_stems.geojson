@@ -1,0 +1,1660 @@
+{
+ "type": "FeatureCollection",
+ "source": "HPR_V0303_MaxiXT_0116_20240424.hpr",
+ "stems_total": 59,
+ "stems_without_coordinate": 0,
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2346665036,
+     60.9090089225
+    ]
+   },
+   "properties": {
+    "stem_key": "114873",
+    "stem_number": "1",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T08:43:05.347000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 119.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.396,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0324,
+     "m3sob": 0.0378,
+     "m3sub": 0.0324
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2346847547,
+     60.908977894
+    ]
+   },
+   "properties": {
+    "stem_key": "114874",
+    "stem_number": "2",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T08:43:19.527000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 115.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.937,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0328,
+     "m3sob": 0.0384,
+     "m3sub": 0.0328
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.234544071,
+     60.9089814495
+    ]
+   },
+   "properties": {
+    "stem_key": "114875",
+    "stem_number": "3",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:44:41.190000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 298.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.881,
+    "logs": 4,
+    "log_volume_m3": {
+     "m3 (price)": 0.364,
+     "m3sob": 0.4601,
+     "m3sub": 0.421
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2334081525,
+     60.9091097484
+    ]
+   },
+   "properties": {
+    "stem_key": "114877",
+    "stem_number": "4",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:55:31.007000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 191.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 586.895,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.1785,
+     "m3sob": 0.189,
+     "m3sub": 0.1704
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2334109647,
+     60.9091253632
+    ]
+   },
+   "properties": {
+    "stem_key": "114878",
+    "stem_number": "5",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:55:51.100000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 214.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.582,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.2129,
+     "m3sob": 0.2655,
+     "m3sub": 0.24
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2333595307,
+     60.9091404944
+    ]
+   },
+   "properties": {
+    "stem_key": "114879",
+    "stem_number": "6",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:57:28.680000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 120.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.931,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0354,
+     "m3sob": 0.0401,
+     "m3sub": 0.0354
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2334140793,
+     60.9091385706
+    ]
+   },
+   "properties": {
+    "stem_key": "114880",
+    "stem_number": "7",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:57:40.383000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 97.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.942,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0246,
+     "m3sob": 0.0283,
+     "m3sub": 0.0246
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2333365899,
+     60.9091199564
+    ]
+   },
+   "properties": {
+    "stem_key": "114881",
+    "stem_number": "8",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:57:59.980000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 104.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.674,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0295,
+     "m3sob": 0.0336,
+     "m3sub": 0.0295
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2332054956,
+     60.9091172233
+    ]
+   },
+   "properties": {
+    "stem_key": "114882",
+    "stem_number": "9",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T08:58:50.570000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 101.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.715,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.021,
+     "m3sob": 0.0249,
+     "m3sub": 0.021
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.233193331,
+     60.9090638387
+    ]
+   },
+   "properties": {
+    "stem_key": "114883",
+    "stem_number": "10",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T08:59:07.693000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 113.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.602,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.034,
+     "m3sob": 0.0397,
+     "m3sub": 0.034
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2329437707,
+     60.9091099161
+    ]
+   },
+   "properties": {
+    "stem_key": "114884",
+    "stem_number": "11",
+    "species": "FURU",
+    "felled_at": "2024-03-15T08:59:33.320000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 160.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.545,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0907,
+     "m3sob": 0.1016,
+     "m3sub": 0.0907
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2327258207,
+     60.9091044479
+    ]
+   },
+   "properties": {
+    "stem_key": "114886",
+    "stem_number": "12",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:00:48.253000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 159.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 586.592,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0941,
+     "m3sob": 0.1053,
+     "m3sub": 0.0941
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2326341518,
+     60.9090837704
+    ]
+   },
+   "properties": {
+    "stem_key": "114889",
+    "stem_number": "13",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:01:49.783000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 132.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 585.858,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.042,
+     "m3sob": 0.0473,
+     "m3sub": 0.042
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2325264007,
+     60.9090950588
+    ]
+   },
+   "properties": {
+    "stem_key": "114890",
+    "stem_number": "14",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:02:47.803000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 232.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 586.458,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.247,
+     "m3sob": 0.2745,
+     "m3sub": 0.2493
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2325233618,
+     60.9090907299
+    ]
+   },
+   "properties": {
+    "stem_key": "114891",
+    "stem_number": "15",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:03:10.157000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 181.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.097,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0559,
+     "m3sob": 0.1412,
+     "m3sub": 0.1271
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2325244665,
+     60.9091107835
+    ]
+   },
+   "properties": {
+    "stem_key": "114892",
+    "stem_number": "16",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:03:42.463000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 108.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.257,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0266,
+     "m3sob": 0.0304,
+     "m3sub": 0.0266
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.232414846,
+     60.909085078
+    ]
+   },
+   "properties": {
+    "stem_key": "114893",
+    "stem_number": "17",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:04:13.453000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 137.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 586.837,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0437,
+     "m3sob": 0.0504,
+     "m3sub": 0.0437
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2324249234,
+     60.9091135491
+    ]
+   },
+   "properties": {
+    "stem_key": "114894",
+    "stem_number": "18",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:04:31.067000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 197.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.228,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.1918,
+     "m3sob": 0.1999,
+     "m3sub": 0.181
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2322555104,
+     60.9091074356
+    ]
+   },
+   "properties": {
+    "stem_key": "114897",
+    "stem_number": "19",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:06:24.790000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 208.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.794,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.2405,
+     "m3sob": 0.2463,
+     "m3sub": 0.2234
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2322054228,
+     60.9091209849
+    ]
+   },
+   "properties": {
+    "stem_key": "114898",
+    "stem_number": "20",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:06:55.437000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 87.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 586.958,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0,
+     "m3sob": 0.0178,
+     "m3sub": 0.0148
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2321575572,
+     60.9091217686
+    ]
+   },
+   "properties": {
+    "stem_key": "114899",
+    "stem_number": "21",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:07:14.787000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 201.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.326,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.17,
+     "m3sob": 0.1994,
+     "m3sub": 0.1793
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2320874044,
+     60.9091453591
+    ]
+   },
+   "properties": {
+    "stem_key": "114900",
+    "stem_number": "22",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:08:05.367000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 60.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.777,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0,
+     "m3sob": 0.0021,
+     "m3sub": 0.0018
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2321155628,
+     60.9091257516
+    ]
+   },
+   "properties": {
+    "stem_key": "114902",
+    "stem_number": "23",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:08:39.090000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 247.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.638,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.247,
+     "m3sob": 0.3187,
+     "m3sub": 0.2896
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2320297705,
+     60.9091705819
+    ]
+   },
+   "properties": {
+    "stem_key": "114903",
+    "stem_number": "24",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:09:52.630000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 325.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.101,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.438,
+     "m3sob": 0.5235,
+     "m3sub": 0.4808
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2318403414,
+     60.9092366844
+    ]
+   },
+   "properties": {
+    "stem_key": "114904",
+    "stem_number": "25",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:11:52.780000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 120.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.433,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0371,
+     "m3sob": 0.0422,
+     "m3sub": 0.0371
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2315022768,
+     60.9092377836
+    ]
+   },
+   "properties": {
+    "stem_key": "114905",
+    "stem_number": "26",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:14:53.713000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 135.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.513,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0516,
+     "m3sob": 0.0578,
+     "m3sub": 0.0516
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2314867135,
+     60.9092275642
+    ]
+   },
+   "properties": {
+    "stem_key": "114906",
+    "stem_number": "27",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:15:06.143000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 160.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.301,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.1125,
+     "m3sob": 0.1145,
+     "m3sub": 0.1024
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2314808755,
+     60.9092201439
+    ]
+   },
+   "properties": {
+    "stem_key": "114907",
+    "stem_number": "28",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:15:21.893000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 169.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.925,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.1027,
+     "m3sob": 0.1148,
+     "m3sub": 0.1027
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2313834506,
+     60.909229284
+    ]
+   },
+   "properties": {
+    "stem_key": "114908",
+    "stem_number": "29",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:16:37.753000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 239.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.29,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.2713,
+     "m3sob": 0.2928,
+     "m3sub": 0.2668
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2312598871,
+     60.909203208
+    ]
+   },
+   "properties": {
+    "stem_key": "114910",
+    "stem_number": "30",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:17:35.293000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 130.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.125,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0593,
+     "m3sob": 0.0671,
+     "m3sub": 0.0593
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.231202729,
+     60.9091793415
+    ]
+   },
+   "properties": {
+    "stem_key": "114911",
+    "stem_number": "31",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:18:09.183000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 122.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.936,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0344,
+     "m3sob": 0.04,
+     "m3sub": 0.0344
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2311122634,
+     60.9091875648
+    ]
+   },
+   "properties": {
+    "stem_key": "114912",
+    "stem_number": "32",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:20:11.173000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 155.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.43,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0632,
+     "m3sob": 0.0713,
+     "m3sub": 0.0632
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2309967106,
+     60.9091936135
+    ]
+   },
+   "properties": {
+    "stem_key": "114914",
+    "stem_number": "33",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:21:27.297000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 152.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.613,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0619,
+     "m3sob": 0.0694,
+     "m3sub": 0.0619
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2309816974,
+     60.9091897856
+    ]
+   },
+   "properties": {
+    "stem_key": "114915",
+    "stem_number": "34",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:21:41.527000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 296.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.511,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.306,
+     "m3sob": 0.393,
+     "m3sub": 0.3599
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2303470997,
+     60.9092508661
+    ]
+   },
+   "properties": {
+    "stem_key": "114920",
+    "stem_number": "35",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:25:53.860000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 163.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.005,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.09,
+     "m3sob": 0.1032,
+     "m3sub": 0.09
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2302351552,
+     60.9092426635
+    ]
+   },
+   "properties": {
+    "stem_key": "114921",
+    "stem_number": "36",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:26:29.767000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 306.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.65,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.385,
+     "m3sob": 0.5071,
+     "m3sub": 0.4641
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2302304916,
+     60.9092382573
+    ]
+   },
+   "properties": {
+    "stem_key": "114922",
+    "stem_number": "37",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:27:09.547000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 111.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.836,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0327,
+     "m3sob": 0.0372,
+     "m3sub": 0.0327
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2303664741,
+     60.9092026614
+    ]
+   },
+   "properties": {
+    "stem_key": "114923",
+    "stem_number": "38",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:27:52.590000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 165.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.042,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.0986,
+     "m3sob": 0.1199,
+     "m3sub": 0.105
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2302170067,
+     60.9091814513
+    ]
+   },
+   "properties": {
+    "stem_key": "114924",
+    "stem_number": "39",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:28:18.407000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 241.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.128,
+    "logs": 4,
+    "log_volume_m3": {
+     "m3 (price)": 0.165,
+     "m3sob": 0.2675,
+     "m3sub": 0.2399
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2301956567,
+     60.9091670047
+    ]
+   },
+   "properties": {
+    "stem_key": "114925",
+    "stem_number": "40",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:29:05.827000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 86.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.741,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0202,
+     "m3sob": 0.0241,
+     "m3sub": 0.0202
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2299021904,
+     60.9091752048
+    ]
+   },
+   "properties": {
+    "stem_key": "114927",
+    "stem_number": "41",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:31:44.260000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 265.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.42,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.2048,
+     "m3sob": 0.2718,
+     "m3sub": 0.248
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2297480775,
+     60.9091750281
+    ]
+   },
+   "properties": {
+    "stem_key": "114929",
+    "stem_number": "42",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:33:52.083000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 215.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.706,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.2699,
+     "m3sob": 0.2828,
+     "m3sub": 0.2563
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2295737414,
+     60.909184534
+    ]
+   },
+   "properties": {
+    "stem_key": "114936",
+    "stem_number": "43",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:38:39.210000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 133.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.161,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0377,
+     "m3sob": 0.0433,
+     "m3sub": 0.0377
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2295303345,
+     60.909143485
+    ]
+   },
+   "properties": {
+    "stem_key": "114938",
+    "stem_number": "44",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:39:29.053000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 138.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 590.453,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.0553,
+     "m3sob": 0.0674,
+     "m3sub": 0.0582
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2294691934,
+     60.9091865659
+    ]
+   },
+   "properties": {
+    "stem_key": "114940",
+    "stem_number": "45",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:40:24.673000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 223.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.535,
+    "logs": 3,
+    "log_volume_m3": {
+     "m3 (price)": 0.111,
+     "m3sob": 0.1955,
+     "m3sub": 0.1745
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2295089683,
+     60.9091927179
+    ]
+   },
+   "properties": {
+    "stem_key": "114941",
+    "stem_number": "46",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:41:05.083000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 230.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.627,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.2525,
+     "m3sob": 0.2745,
+     "m3sub": 0.2492
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2293296231,
+     60.9091748214
+    ]
+   },
+   "properties": {
+    "stem_key": "114943",
+    "stem_number": "47",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:41:57.737000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 141.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 587.993,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.046,
+     "m3sob": 0.0527,
+     "m3sub": 0.046
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.229369591,
+     60.9092107773
+    ]
+   },
+   "properties": {
+    "stem_key": "114944",
+    "stem_number": "48",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:42:21.567000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 131.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.051,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0412,
+     "m3sob": 0.0476,
+     "m3sub": 0.0412
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2292383244,
+     60.9091992774
+    ]
+   },
+   "properties": {
+    "stem_key": "114948",
+    "stem_number": "49",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:44:06.777000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 120.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.241,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0329,
+     "m3sob": 0.0386,
+     "m3sub": 0.0329
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291728347,
+     60.9092782669
+    ]
+   },
+   "properties": {
+    "stem_key": "114951",
+    "stem_number": "50",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:45:20.600000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 89.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.72,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0183,
+     "m3sob": 0.0219,
+     "m3sub": 0.0183
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291891374,
+     60.9092938352
+    ]
+   },
+   "properties": {
+    "stem_key": "114952",
+    "stem_number": "51",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:45:30.030000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 118.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.086,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0354,
+     "m3sob": 0.0411,
+     "m3sub": 0.0354
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291512728,
+     60.9092796808
+    ]
+   },
+   "properties": {
+    "stem_key": "114953",
+    "stem_number": "52",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:45:41.017000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 150.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 590.803,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0507,
+     "m3sob": 0.076,
+     "m3sub": 0.0659
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291104574,
+     60.9092716381
+    ]
+   },
+   "properties": {
+    "stem_key": "114954",
+    "stem_number": "53",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:45:56.520000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 111.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.138,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0291,
+     "m3sob": 0.0341,
+     "m3sub": 0.0291
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2290956881,
+     60.9092705299
+    ]
+   },
+   "properties": {
+    "stem_key": "114955",
+    "stem_number": "54",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:46:16.450000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 188.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.237,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0,
+     "m3sob": 0.1023,
+     "m3sub": 0.0913
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2293100827,
+     60.9093048768
+    ]
+   },
+   "properties": {
+    "stem_key": "114957",
+    "stem_number": "55",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:47:24.060000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 148.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 589.2,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0682,
+     "m3sob": 0.0786,
+     "m3sub": 0.0682
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291955799,
+     60.9091744471
+    ]
+   },
+   "properties": {
+    "stem_key": "114958",
+    "stem_number": "56",
+    "species": "FURU",
+    "felled_at": "2024-03-15T09:47:44.900000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 269.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.083,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.178,
+     "m3sob": 0.2093,
+     "m3sub": 0.1918
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2291538233,
+     60.9093034235
+    ]
+   },
+   "properties": {
+    "stem_key": "114959",
+    "stem_number": "57",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:49:08.983000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 144.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.611,
+    "logs": 2,
+    "log_volume_m3": {
+     "m3 (price)": 0.0508,
+     "m3sob": 0.0797,
+     "m3sub": 0.069
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.229089447,
+     60.9092898886
+    ]
+   },
+   "properties": {
+    "stem_key": "114961",
+    "stem_number": "58",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:49:32.873000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 128.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.891,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0418,
+     "m3sob": 0.0482,
+     "m3sub": 0.0418
+    },
+    "marker-color": "#2e7d32"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.2290471798,
+     60.909326647
+    ]
+   },
+   "properties": {
+    "stem_key": "114962",
+    "stem_number": "59",
+    "species": "GRAN",
+    "felled_at": "2024-03-15T09:50:11.813000+01:00",
+    "processing": "SingleTreeProcessing",
+    "multi_tree": false,
+    "dbh_mm": 118.0,
+    "coordinate_source": "crane_tip",
+    "altitude_m": 588.308,
+    "logs": 1,
+    "log_volume_m3": {
+     "m3 (price)": 0.0368,
+     "m3sob": 0.0429,
+     "m3sub": 0.0368
+    },
+    "marker-color": "#2e7d32"
+   }
+  }
+ ]
+}
