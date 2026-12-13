@@ -1,4 +1,4 @@
-"""Command line: ``sfr summary FILE...`` and ``sfr export FILE... --out DIR``."""
+"""Command line: ``sfr summary``, ``sfr export``, ``sfr area``, ``sfr verify``."""
 
 from __future__ import annotations
 
@@ -8,6 +8,14 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .area import (
+    DEFAULT_GAP_M,
+    DEFAULT_REACH_RADIUS_M,
+    DEFAULT_TIP_RADIUS_M,
+    build_area,
+    dumps_geojson,
+    load_positions,
+)
 from .errors import StanfordError
 from .export import export_report
 from .reader import read_hpr
@@ -24,7 +32,117 @@ def _parser() -> argparse.ArgumentParser:
     e = sub.add_parser("export", help="write stems.geojson, stems.csv, logs.csv, summary.json")
     e.add_argument("files", nargs="+", type=Path)
     e.add_argument("--out", required=True, type=Path, help="output folder")
+    a = sub.add_parser(
+        "area",
+        help="harvest area from stem positions -> area.geojson (needs stanford2010[area])",
+    )
+    a.add_argument("files", nargs="+", type=Path)
+    a.add_argument("--out", required=True, type=Path, help="output folder")
+    a.add_argument(
+        "--tip-radius", type=float, default=DEFAULT_TIP_RADIUS_M, metavar="M",
+        help="radius around a crane tip position in metres (default %(default)s)",
+    )  # fmt: skip
+    a.add_argument(
+        "--reach-radius", type=float, default=DEFAULT_REACH_RADIUS_M, metavar="M",
+        help="radius around a machine position in metres (default %(default)s)",
+    )  # fmt: skip
+    a.add_argument(
+        "--gap", type=float, default=DEFAULT_GAP_M, metavar="M",
+        help="close gaps up to about twice this width, in metres (default %(default)s; 0 = off)",
+    )  # fmt: skip
+    a.add_argument(
+        "--producer-country", metavar="XX", default=None,
+        help="set ProducerCountry in area.geojson (ISO 3166-1 alpha-2, capitals, e.g. NO); "
+        "left out if not given",
+    )  # fmt: skip
+    v = sub.add_parser(
+        "verify",
+        help="compare stems with a declared area; exit 1 if stems are outside "
+        "(needs stanford2010[area])",
+    )
+    v.add_argument("files", nargs="+", type=Path)
+    v.add_argument(
+        "--area", required=True, action="append", type=Path, metavar="GEOJSON",
+        help="declared area (Polygon/MultiPolygon, Feature or FeatureCollection); repeatable",
+    )  # fmt: skip
+    v.add_argument("--out", required=True, type=Path, help="output folder")
+    v.add_argument(
+        "--tolerance", type=float, default=None, metavar="M",
+        help="metres outside that still count as edge (default: radius of the position source)",
+    )  # fmt: skip
+    v.add_argument("--tip-radius", type=float, default=DEFAULT_TIP_RADIUS_M, metavar="M")
+    v.add_argument("--reach-radius", type=float, default=DEFAULT_REACH_RADIUS_M, metavar="M")
     return p
+
+
+def _area_command(args: argparse.Namespace) -> int:
+    """``sfr area``: exit 0 on success, 2 if no area could be produced (nothing is written)."""
+    try:
+        positions = load_positions(args.files)
+        result = build_area(
+            positions, args.tip_radius, args.reach_radius, args.gap, args.producer_country
+        )
+    except StanfordError as exc:
+        print(f"sfr: error: {exc}", file=sys.stderr)
+        return 2
+    props = result.properties
+    args.out.mkdir(parents=True, exist_ok=True)
+    target = args.out / "area.geojson"
+    target.write_text(dumps_geojson(result.geojson) + "\n", "utf-8")
+    print(f"area: {result.area_ha:.4f} ha in {result.parts} part(s)  ({props['projection']})")
+    print(
+        f"  stems: {props['stems_total']} total, {props['stems_used']} used, "
+        f"{props['stems_without_coordinate']} without coordinate"
+    )
+    print(f"  position sources: {props['position_sources']}")
+    print(
+        f"  assumed radii: crane tip {props['tip_radius_m']:g} m, "
+        f"machine {props['reach_radius_m']:g} m; gap closing {props['gap_m']:g} m"
+    )
+    if props["stems_without_coordinate"]:
+        print("  note: stems without coordinate are not part of the area")
+    print(f"  wrote {target}")
+    return 0
+
+
+def _verify_command(args: argparse.Namespace) -> int:
+    """``sfr verify``: 0 all stems inside or at the edge, 1 stems outside, 2 cannot run."""
+    from .verify import findings_geojson, load_declared, summary_json, verify_positions
+
+    try:
+        positions = load_positions(args.files)
+        declared = [g for path in args.area for g in load_declared(path)]
+        result = verify_positions(
+            positions, declared, args.tolerance, args.tip_radius, args.reach_radius
+        )
+    except StanfordError as exc:
+        print(f"sfr: error: {exc}", file=sys.stderr)
+        return 2
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out / "verify.geojson").write_text(
+        json.dumps(findings_geojson(result), indent=1) + "\n", "utf-8"
+    )
+    (args.out / "verify.json").write_text(
+        json.dumps(summary_json(result), indent=2) + "\n", "utf-8"
+    )
+    tol = result["tolerance_m"]
+    tol_text = f"{tol:g} m" if isinstance(tol, float | int) else (
+        f"crane tip {tol['crane_tip']:g} m, machine {tol['machine']:g} m"
+    )  # fmt: skip
+    print(
+        f"verify: {result['stems_with_coordinate']} stems with coordinate against "
+        f"{result['declared_polygons']} declared polygon(s), {result['declared_area_ha']:.4f} ha"
+    )
+    print(f"  inside: {result['inside']}   edge: {result['edge']}   outside: {result['outside']}")
+    print(f"  largest distance: {result['max_distance_m']} m   (tolerance: {tol_text})")
+    if result["stems_without_coordinate"]:
+        print(
+            f"  not checked: {result['stems_without_coordinate']} stem(s) without coordinate "
+            "(not counted as inside)"
+        )
+    print(f"  result: {'PASSED' if result['passed'] else 'STEMS OUTSIDE THE DECLARED AREA'}")
+    print(f"  wrote {args.out / 'verify.geojson'} and {args.out / 'verify.json'}")
+    return 0 if result["passed"] else 1
 
 
 def _out_dirs(files: list[Path], out: Path) -> list[Path] | None:
@@ -39,6 +157,15 @@ def _out_dirs(files: list[Path], out: Path) -> list[Path] | None:
 def main(argv: list[str] | None = None) -> int:
     args = _parser().parse_args(argv)
     failed = 0
+    if args.command in ("area", "verify"):
+        try:
+            from .area import require_area_extra
+
+            require_area_extra()
+        except StanfordError as exc:
+            print(f"sfr: error: {exc}", file=sys.stderr)
+            return 2
+        return _area_command(args) if args.command == "area" else _verify_command(args)
     if args.command == "summary":
         results = []
         for f in args.files:

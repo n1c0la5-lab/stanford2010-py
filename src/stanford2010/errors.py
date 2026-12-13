@@ -21,3 +21,11 @@ class StanfordVersionError(StanfordFormatError):
 
 class StanfordUnitError(StanfordFormatError):
     """A unit attribute is missing or not one we can convert."""
+
+
+class StanfordAreaExtraError(StanfordError):
+    """``sfr area`` / ``sfr verify`` need the optional ``[area]`` extra (shapely, pyproj)."""
+
+
+class StanfordAreaError(StanfordError):
+    """Area construction or comparison is not possible (no positions, bad declared area ...)."""
