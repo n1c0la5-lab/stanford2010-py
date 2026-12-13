@@ -29,9 +29,7 @@ def by_regex(text: str) -> dict[str, object]:
         "stems": text.count("<Stem>"),
         "logs": text.count("<Log>"),
         "stems_with_coordinate": sum("<StemCoordinates" in s.split("</Stem>")[0] for s in stems),
-        "stems_with_crane_tip": sum(
-            "Crane tip position" in s.split("</Stem>")[0] for s in stems
-        ),
+        "stems_with_crane_tip": sum("Crane tip position" in s.split("</Stem>")[0] for s in stems),
         "multi_tree_processing_stems": text.count("<ProcessingCategory>MultiTreeProcessing<"),
     }
     for cat in ("m3sob", "m3sub", "m3sobEstimated"):
@@ -46,7 +44,9 @@ def by_etree(path: Path) -> dict[str, object]:
     out: dict[str, object] = {
         "stems": len(stems),
         "logs": len(root.findall(f".//{NS}Log")),
-        "stems_with_coordinate": sum(1 for s in stems if s.find(f"{NS}StemCoordinates") is not None),
+        "stems_with_coordinate": sum(
+            1 for s in stems if s.find(f"{NS}StemCoordinates") is not None
+        ),
         "stems_with_crane_tip": sum(
             1
             for s in stems
