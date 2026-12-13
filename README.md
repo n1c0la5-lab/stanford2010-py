@@ -66,12 +66,12 @@ Python API:
 ```python
 from stanford2010 import read_hpr
 
-report = read_hpr("job.hpr")            # .hprz (gzip) works the same way
+report = read_hpr("job.hpr")  # .hprz (gzip) works the same way
 for stem in report.stems:
-    pos = stem.position                 # crane tip if present, else machine, else None
+    pos = stem.position  # crane tip if present, else machine, else None
     print(stem.key, stem.species_name, stem.dbh_mm, pos and (pos.lon, pos.lat, pos.source))
 for log in report.logs:
-    print(log.product_name, log.length_m, log.volumes_m3)   # {"m3sob": ..., "m3sub": ...}
+    print(log.product_name, log.length_m, log.volumes_m3)  # {"m3sob": ..., "m3sub": ...}
 ```
 
 The result is plain dataclasses (`HarvestReport`, `Stem`, `Log`, ...), see
