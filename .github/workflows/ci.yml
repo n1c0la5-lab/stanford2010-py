@@ -31,10 +31,10 @@ jobs:
         run: ruff format --check .
       - name: Mypy
         run: mypy
-      - name: Pytest (core only: stage-2 tests are skipped without the extra)
+      - name: Pytest (core only, stage-2 tests skip without the extra)
         if: ${{ !contains(matrix.extras, 'area') }}
         run: pytest -q -rs
-      - name: Pytest (with [area]: nothing may be skipped)
+      - name: Pytest (with area extra, nothing may be skipped)
         if: ${{ contains(matrix.extras, 'area') }}
         shell: bash
         env:
