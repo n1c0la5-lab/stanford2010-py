@@ -12,6 +12,8 @@ only when a function that needs them runs.
 
 from __future__ import annotations
 
+import json
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -34,6 +36,25 @@ _QUAD_SEGS = 32
 _DECIMALS = 6
 #: Simplification tolerance in metres; 1 cm costs < 0.2 % area on a 10 m circle.
 _SIMPLIFY_M = 0.01
+
+
+#: ISO 3166-1 alpha-2 codes (249 officially assigned), for ``--producer-country``.
+_CODES = """
+  AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE
+  BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD
+  CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM
+  DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF
+  GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU
+  ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN
+  KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME
+  MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA
+  NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM
+  PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI
+  SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK
+  TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI
+  VN VU WF WS YE YT ZA ZM ZW
+"""
+ISO_3166_ALPHA2 = frozenset(_CODES.split())
 
 
 def require_area_extra() -> None:
@@ -155,6 +176,7 @@ def build_area(
     tip_radius: float = DEFAULT_TIP_RADIUS_M,
     reach_radius: float = DEFAULT_REACH_RADIUS_M,
     gap: float = DEFAULT_GAP_M,
+    producer_country: str | None = None,
 ) -> AreaResult:
     """Union of one circle per stem, gaps closed, as RFC 7946 Polygon/MultiPolygon."""
     require_area_extra()
@@ -166,6 +188,11 @@ def build_area(
         raise StanfordAreaError("radii must be greater than 0")
     if gap < 0:
         raise StanfordAreaError("gap must not be negative")
+    if producer_country is not None and producer_country not in ISO_3166_ALPHA2:
+        raise StanfordAreaError(
+            f"producer country {producer_country!r} is not an ISO 3166-1 alpha-2 code "
+            "(two capital letters, e.g. NO; note: Greece is GR, not EL; United Kingdom is GB)"
+        )
     if not positions.points:
         raise StanfordAreaError(
             f"no stem has a position ({positions.total} stem(s), "
@@ -225,6 +252,7 @@ def build_area(
         "position_sources": dict(sorted(sources.items())),
         "projection": f"EPSG:{epsg}",
         "source_files": positions.files,
+        **({"ProducerCountry": producer_country} if producer_country else {}),
         "note": (
             "Derived from harvester stem positions with assumed radii; "
             "not a cadastral boundary and not a legal statement."
@@ -235,3 +263,26 @@ def build_area(
         "features": [{"type": "Feature", "geometry": geometry, "properties": props}],
     }
     return AreaResult(geojson, area_ha, len(polys), props)
+
+
+_RAW = re.compile(r'"@@(-?\d+\.\d{6})@@"')
+
+
+def _tokens(node: Any) -> Any:
+    if isinstance(node, list):
+        if node and isinstance(node[0], float):
+            return [f"@@{c:.6f}@@" for c in node]
+        return [_tokens(n) for n in node]
+    return node
+
+
+def dumps_geojson(doc: dict[str, Any]) -> str:
+    """Compact JSON of an area GeoJSON with every coordinate written with exactly 6 decimals.
+
+    ``json.dumps`` drops trailing zeros (11.228990 becomes 11.22899), which the EU check reads
+    as only 5 decimals. The values do not change; only their spelling does.
+    """
+    copy = json.loads(json.dumps(doc))
+    for feat in copy["features"]:
+        feat["geometry"]["coordinates"] = _tokens(feat["geometry"]["coordinates"])
+    return _RAW.sub(r"\1", json.dumps(copy, separators=(",", ":")))

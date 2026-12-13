@@ -103,7 +103,7 @@ and it knows nothing about ownership, parcels or certification (no cadastre data
 ### `sfr area`
 
 ```bash
-sfr area HPR_V0303_MaxiXT_0116_20240424.hpr --out out/
+sfr area HPR_V0303_MaxiXT_0116_20240424.hpr --out out/ --producer-country NO
 ```
 
 ```text
@@ -129,7 +129,11 @@ How the area is built (all numbers are **assumptions** and are written into the 
 6 decimals, closed rings, exterior counter-clockwise as in RFC 7946). Its properties hold
 `area_ha` (also as `Area`, the property name of the EU system), the stem counts (total / used /
 without coordinate), the radii and the gap, the position sources and the projection. Stems
-without a position are counted and are *not* part of the area. If any input file cannot be
+without a position are counted and are *not* part of the area. `--producer-country XX` sets
+`ProducerCountry` (ISO 3166-1 alpha-2, capitals, checked against a fixed list; invalid is an
+error, exit 2); without the option the field is left out and nothing is guessed. Coordinates
+are always written with exactly six decimals (`11.228990`, not `11.22899`), because the EU
+system counts the digits of the text. If any input file cannot be
 read, nothing is written (an area from the readable part alone would be too small).
 
 Real values of the two test files with machine data from different makers:

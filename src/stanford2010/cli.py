@@ -13,6 +13,7 @@ from .area import (
     DEFAULT_REACH_RADIUS_M,
     DEFAULT_TIP_RADIUS_M,
     build_area,
+    dumps_geojson,
     load_positions,
 )
 from .errors import StanfordError
@@ -49,6 +50,11 @@ def _parser() -> argparse.ArgumentParser:
         "--gap", type=float, default=DEFAULT_GAP_M, metavar="M",
         help="close gaps up to about twice this width, in metres (default %(default)s; 0 = off)",
     )  # fmt: skip
+    a.add_argument(
+        "--producer-country", metavar="XX", default=None,
+        help="set ProducerCountry in area.geojson (ISO 3166-1 alpha-2, capitals, e.g. NO); "
+        "left out if not given",
+    )  # fmt: skip
     v = sub.add_parser(
         "verify",
         help="compare stems with a declared area; exit 1 if stems are outside "
@@ -73,14 +79,16 @@ def _area_command(args: argparse.Namespace) -> int:
     """``sfr area``: exit 0 on success, 2 if no area could be produced (nothing is written)."""
     try:
         positions = load_positions(args.files)
-        result = build_area(positions, args.tip_radius, args.reach_radius, args.gap)
+        result = build_area(
+            positions, args.tip_radius, args.reach_radius, args.gap, args.producer_country
+        )
     except StanfordError as exc:
         print(f"sfr: error: {exc}", file=sys.stderr)
         return 2
     props = result.properties
     args.out.mkdir(parents=True, exist_ok=True)
     target = args.out / "area.geojson"
-    target.write_text(json.dumps(result.geojson, separators=(",", ":")) + "\n", "utf-8")
+    target.write_text(dumps_geojson(result.geojson) + "\n", "utf-8")
     print(f"area: {result.area_ha:.4f} ha in {result.parts} part(s)  ({props['projection']})")
     print(
         f"  stems: {props['stems_total']} total, {props['stems_used']} used, "

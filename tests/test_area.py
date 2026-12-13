@@ -297,3 +297,65 @@ def test_cli_prints_assumptions(tmp_path: Path, capsys: pytest.CaptureFixture[st
     out = capsys.readouterr().out
     assert "ha in 4 part(s)" in out and "crane tip 5 m, machine 10 m" in out
     assert "0 without coordinate" in out
+
+
+# --- exactly 6 decimals in the text (EU check R20 reads "11.22899" as 5 decimals) ---------------
+_PAIR = re.compile(r"\[(-?[0-9.eE+-]+),(-?[0-9.eE+-]+)\]")
+
+
+def test_coordinates_are_written_with_exactly_six_decimals(tmp_path: Path) -> None:
+    assert main(["area", str(XT), "--out", str(tmp_path)]) == 0
+    text = (tmp_path / "area.geojson").read_text()
+    tokens = [t for pair in _PAIR.findall(text) for t in pair]
+    assert len(tokens) > 100
+    # precondition: the data really contains values whose last decimal is 0 (they are what
+    # json.dumps would shorten); without such a case this check could not fail
+    assert any(t.endswith("0") for t in tokens)
+    bad = [t for t in tokens if not re.fullmatch(r"-?\d+\.\d{6}", t)]
+    assert bad == []
+    # still valid JSON, and the values did not change
+    assert json.loads(text) == json.loads(json.dumps(build_area(load_positions([XT])).geojson))
+
+
+def test_trailing_zero_case_is_constructed() -> None:
+    from stanford2010.area import dumps_geojson
+
+    doc = {
+        "type": "FeatureCollection",
+        "features": [
+            {
+                "type": "Feature",
+                "properties": {"area_ha": 1.0},
+                "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [
+                        [[11.22899, 60.9], [11.3, 60.909289], [11.3, 61.0], [11.22899, 60.9]]
+                    ],
+                },
+            }
+        ],
+    }
+    out = dumps_geojson(doc)
+    assert "[11.228990,60.900000]" in out and "[11.300000,60.909289]" in out
+    assert json.loads(out) == doc  # same numbers
+    assert '"area_ha":1.0' in out  # properties untouched
+
+
+# --- ProducerCountry -----------------------------------------------------------------------
+def test_producer_country_is_set_only_when_given(tmp_path: Path) -> None:
+    assert main(["area", str(XT), "--out", str(tmp_path / "a")]) == 0
+    props = json.loads((tmp_path / "a" / "area.geojson").read_text())["features"][0]["properties"]
+    assert "ProducerCountry" not in props
+    assert main(["area", str(XT), "--out", str(tmp_path / "b"), "--producer-country", "NO"]) == 0
+    props = json.loads((tmp_path / "b" / "area.geojson").read_text())["features"][0]["properties"]
+    assert props["ProducerCountry"] == "NO"
+
+
+@pytest.mark.parametrize("bad", ["no", "EL", "UK", "XX", "N", "NOR", ""])
+def test_invalid_producer_country_is_exit_2_and_writes_nothing(
+    bad: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out = tmp_path / "o"
+    assert main(["area", str(XT), "--out", str(out), "--producer-country", bad]) == 2
+    assert "ISO 3166-1 alpha-2" in capsys.readouterr().err
+    assert not out.exists()

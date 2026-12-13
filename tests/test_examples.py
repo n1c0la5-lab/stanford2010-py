@@ -35,7 +35,7 @@ def _same(a: object, b: object) -> bool:
 
 
 def test_example_area_is_reproducible(tmp_path: Path) -> None:
-    assert main(["area", str(XT), "--out", str(tmp_path)]) == 0
+    assert main(["area", str(XT), "--out", str(tmp_path), "--producer-country", "NO"]) == 0
     assert _same(_load(tmp_path / "area.geojson"), _load(EX / f"{STEM}_area.geojson"))
 
 
