@@ -229,8 +229,8 @@ is the convex hull of the stem positions of the test file, leaving out four stem
   the megabyte range, not tuned for gigabytes). Do not feed untrusted files to any XML parser
   without size limits; gzip content is capped at 512 MiB.
 - Parquet output is not implemented.
-- The StanForD standard itself is published by Skogforsk; its licence terms were not
-  checked, this package only reads files and contains no part of the specification.
+- `sfr` does not validate its input against the schemas; only the test files are validated
+  (see [Schema validation](#schema-validation)).
 
 ## Data
 
@@ -240,6 +240,21 @@ The seven test files in `tests/data/` are real harvester files from the
 contact fields masked (nothing else is changed); provenance and SHA-256 per file are in
 [`tests/data/SOURCE.md`](tests/data/SOURCE.md). The coordinates are real
 forest locations in Norway that the upstream project has already published.
+
+## Schema validation
+
+All seven test files are valid against the official StanForD 2010 schema of the version they
+declare (2.1, 3.0, 3.2, 3.3, 3.6). The test suite checks this on every run, without network
+access, and also checks that deliberately broken copies are rejected.
+
+The schemas in `tests/schemas/` are published by Skogforsk and are included unmodified with
+permission of Skogforsk. Source, version and SHA-256 per file are in
+[`tests/schemas/SOURCE.md`](tests/schemas/SOURCE.md). They are used by the tests only and are
+not part of the installed package.
+
+What a valid file does not prove: manufacturers may put their own data into `Extension`
+elements, which the schemas leave open, and the schemas check structure and data types, not
+whether a measured value is plausible.
 
 ## Development
 
@@ -255,4 +270,6 @@ which counts with regular expressions and with `xml.etree` and does not import t
 
 ## Licence
 
-MIT, see [LICENSE](LICENSE). Test data: MIT, see above.
+MIT, see [LICENSE](LICENSE). Test data: MIT, see above. The MIT licence does not cover the
+StanForD 2010 schemas in `tests/schemas/`; they are published by Skogforsk and included
+unmodified with permission.

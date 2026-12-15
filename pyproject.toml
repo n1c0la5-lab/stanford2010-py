@@ -21,7 +21,7 @@ dependencies = []
 
 [project.optional-dependencies]
 area = ["shapely>=2", "pyproj>=3"]
-dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-shapely"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-shapely", "xmlschema>=4"]
 
 [project.scripts]
 sfr = "stanford2010.cli:main"
