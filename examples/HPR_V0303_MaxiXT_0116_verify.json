@@ -8,10 +8,12 @@
   "max_distance_m": 68.8,
   "tolerance_m": {
     "crane_tip": 5.0,
+    "crane_tip_computed": 10.0,
     "machine": 10.0,
     "other": 10.0
   },
   "declared_polygons": 1,
+  "declared_crs": "WGS84",
   "declared_area_ha": 0.442176,
   "projection": "EPSG:32632",
   "source_files": [

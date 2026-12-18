@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from .errors import StanfordAreaError, StanfordAreaExtraError, StanfordError
-from .model import CRANE_TIP, HarvestReport
+from .model import CRANE_TIP, CRANE_TIP_COMPUTED, HarvestReport
 from .reader import read_hpr
 
 if TYPE_CHECKING:
@@ -31,6 +31,9 @@ if TYPE_CHECKING:
 DEFAULT_TIP_RADIUS_M = 5.0
 DEFAULT_REACH_RADIUS_M = 10.0
 DEFAULT_GAP_M = 5.0
+#: A computed crane tip gets the machine radius until its error has been measured against
+#: independently surveyed stumps; a smaller default would claim an accuracy nobody checked.
+DEFAULT_COMPUTED_RADIUS_M = DEFAULT_REACH_RADIUS_M
 #: 4 * 32 = 128 segments per circle: the polygon covers 99.84 % of the true circle.
 _QUAD_SEGS = 32
 _DECIMALS = 6
@@ -91,7 +94,7 @@ class StemPositions:
 
 
 def load_positions(files: Sequence[Path]) -> StemPositions:
-    """Read files; the position of a stem is crane tip if present, else machine position.
+    """Read files; the position of a stem is ``Stem.position``.
 
     A file that cannot be read raises (the caller must not build an area from the rest:
     that would silently shrink it).
@@ -153,9 +156,16 @@ def project(geom: Any, transformer: Transformer) -> Any:
     return shapely.transform(geom, _apply)
 
 
-def radius_for(source: str, tip_radius: float, reach_radius: float) -> float:
-    """Crane tip -> ``tip_radius``; machine position (and any other label) -> ``reach_radius``."""
-    return tip_radius if source == CRANE_TIP else reach_radius
+def radius_for(
+    source: str,
+    tip_radius: float,
+    reach_radius: float,
+    computed_radius: float = DEFAULT_COMPUTED_RADIUS_M,
+) -> float:
+    """Radius by position source; any label that is not a crane tip gets ``reach_radius``."""
+    if source == CRANE_TIP:
+        return tip_radius
+    return computed_radius if source == CRANE_TIP_COMPUTED else reach_radius
 
 
 @dataclass(slots=True)
@@ -177,6 +187,7 @@ def build_area(
     reach_radius: float = DEFAULT_REACH_RADIUS_M,
     gap: float = DEFAULT_GAP_M,
     producer_country: str | None = None,
+    computed_radius: float = DEFAULT_COMPUTED_RADIUS_M,
 ) -> AreaResult:
     """Union of one circle per stem, gaps closed, as RFC 7946 Polygon/MultiPolygon."""
     require_area_extra()
@@ -184,7 +195,7 @@ def build_area(
     from shapely.geometry import MultiPolygon, Point, Polygon
     from shapely.geometry.polygon import orient
 
-    if tip_radius <= 0 or reach_radius <= 0:
+    if min(tip_radius, reach_radius, computed_radius) <= 0:
         raise StanfordAreaError("radii must be greater than 0")
     if gap < 0:
         raise StanfordAreaError("gap must not be negative")
@@ -206,7 +217,7 @@ def build_area(
     circles = []
     for p in positions.points:
         x, y = fwd.transform(p.lon, p.lat)
-        r = radius_for(p.source, tip_radius, reach_radius)
+        r = radius_for(p.source, tip_radius, reach_radius, computed_radius)
         circles.append(Point(x, y).buffer(r, quad_segs=_QUAD_SEGS))
     geom = shapely.union_all(circles)
     if gap > 0:
@@ -247,6 +258,7 @@ def build_area(
         "stems_used": len(positions.points),
         "stems_without_coordinate": positions.without_coordinate,
         "tip_radius_m": tip_radius,
+        "computed_radius_m": computed_radius,
         "reach_radius_m": reach_radius,
         "gap_m": gap,
         "position_sources": dict(sorted(sources.items())),

@@ -1,0 +1,4 @@
+include CHANGELOG.md
+prune tests
+prune tools
+prune examples

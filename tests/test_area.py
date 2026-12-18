@@ -295,7 +295,7 @@ def test_unreadable_file_writes_nothing(tmp_path: Path, capsys: pytest.CaptureFi
 def test_cli_prints_assumptions(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["area", str(XT), "--out", str(tmp_path)]) == 0
     out = capsys.readouterr().out
-    assert "ha in 4 part(s)" in out and "crane tip 5 m, machine 10 m" in out
+    assert "ha in 4 part(s)" in out and "crane tip 5 m, computed tip 10 m, machine 10 m" in out
     assert "0 without coordinate" in out
 
 

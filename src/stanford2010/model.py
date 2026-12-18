@@ -10,9 +10,11 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 CRANE_TIP = "crane_tip"
+#: Calculated from machine position, bearing, boom angle and extension (see ``crane.py``).
+CRANE_TIP_COMPUTED = "crane_tip_computed"
 MACHINE = "machine"
 #: Order of preference when choosing the position of a stem.
-PREFERRED_SOURCES = (CRANE_TIP, MACHINE)
+PREFERRED_SOURCES = (CRANE_TIP, CRANE_TIP_COMPUTED, MACHINE)
 
 
 @dataclass(frozen=True, slots=True)
@@ -52,12 +54,26 @@ class Product:
 
 @dataclass(frozen=True, slots=True)
 class Coordinate:
-    """WGS84 position. ``source`` is ``crane_tip``, ``machine`` or the raw receiver label."""
+    """WGS84 position.
+
+    ``source`` is ``crane_tip`` (as reported by the machine), ``crane_tip_computed``,
+    ``machine`` or the raw receiver label.
+    """
 
     lat: float
     lon: float
     altitude_m: float | None
     source: str
+
+
+@dataclass(frozen=True, slots=True)
+class BoomPosition:
+    """Boom at felling. Angles in degrees: the bearing from north, the angle from the bearing."""
+
+    angle_deg: float
+    #: The value in the file read as centimetres (schema); see ``crane.py`` for the checks.
+    extension_m: float
+    machine_bearing_deg: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -89,10 +105,12 @@ class Stem:
     logs: list[Log] = field(default_factory=list)
     #: Stem-level volumes (felled-only stems carry estimates here), m3 by category.
     stem_volumes_m3: dict[str, float] = field(default_factory=dict)
+    #: Boom angle, extension and machine bearing at felling, if all three are in the file.
+    boom: BoomPosition | None = None
 
     @property
     def position(self) -> Coordinate | None:
-        """Crane tip if present, else machine position, else ``None`` (never anything else)."""
+        """Reported crane tip, else computed crane tip, else machine position, else ``None``."""
         for source in PREFERRED_SOURCES:
             if source in self.coordinates:
                 return self.coordinates[source]

@@ -49,7 +49,9 @@ def _strip_coordinates(raw: bytes, only_crane: bool = False) -> bytes:
     text = raw.decode("utf-8-sig")
     pattern = r"<StemCoordinates receiverPosition=\"%s[^>]*>.*?</StemCoordinates>\s*"
     label = "Crane tip" if only_crane else ""
-    return re.sub(pattern % label, "", text, flags=re.S).encode()
+    text = re.sub(pattern % label, "", text, flags=re.S)
+    # Without the boom data as well: otherwise the crane tip is computed from it.
+    return re.sub(r"<BoomPositioning .*?</BoomPositioning>\s*", "", text, flags=re.S).encode()
 
 
 def test_b_no_coordinates_counts_and_does_not_crash() -> None:

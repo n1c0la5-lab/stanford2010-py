@@ -1,19 +1,26 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "stanford2010"
-version = "0.2.0"
+version = "0.3.0"
 description = "Read StanForD 2010 harvester files (.hpr, .hprz): stems, logs, GeoJSON map, summary."
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [{ name = "n1c0la5-lab" }]
 keywords = ["forestry", "stanford2010", "harvester", "hpr", "geojson"]
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: GIS",
     "Typing :: Typed",
 ]
@@ -22,6 +29,11 @@ dependencies = []
 [project.optional-dependencies]
 area = ["shapely>=2", "pyproj>=3"]
 dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10", "types-shapely", "xmlschema>=4"]
+
+[project.urls]
+Homepage = "https://github.com/n1c0la5-lab/stanford2010-py"
+Issues = "https://github.com/n1c0la5-lab/stanford2010-py/issues"
+Changelog = "https://github.com/n1c0la5-lab/stanford2010-py/blob/main/CHANGELOG.md"
 
 [project.scripts]
 sfr = "stanford2010.cli:main"

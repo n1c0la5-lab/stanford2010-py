@@ -10,10 +10,12 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from .crane import add_computed_tips
 from .errors import StanfordFormatError, StanfordVersionError, StanfordXMLError
 from .model import (
     CRANE_TIP,
     MACHINE,
+    BoomPosition,
     Coordinate,
     HarvestReport,
     Log,
@@ -228,6 +230,7 @@ def _build(root: ET.Element, source: str) -> HarvestReport:
         _stem(el, species, products, d_factor, l_factor, v_factor, warn)
         for el in root.iter(f"{_NS}Stem")
     ]
+    add_computed_tips(stems)
     if not stems:
         warn.add("file contains no <Stem> elements")
 
@@ -273,6 +276,23 @@ def _coordinate(el: ET.Element, warn: _Warnings) -> Coordinate | None:
         return None
     alt = _number(_text(el, "Altitude"), "altitude", warn)
     return Coordinate(lat=lat, lon=lon, altitude_m=alt, source=source)
+
+
+def _boom(el: ET.Element, warn: _Warnings) -> BoomPosition | None:
+    """Boom data at felling. Units are fixed by the schema: degrees and centimetres."""
+    for b in el.findall(f"{_NS}BoomPositioning"):
+        if b.get("boomPositioningCategory") != "Felling":
+            continue
+        angle = _number(_text(b, "BoomAngle"), "boom angle", warn)
+        extension = _number(_text(b, "BoomExtension"), "boom extension", warn)
+        bearing = _number(_text(b, "MachineBearing"), "machine bearing", warn)
+        if angle is None or extension is None or bearing is None:
+            return None
+        if not (0 <= angle <= 360 and 0 <= bearing <= 360 and extension > 0):
+            warn.add("boom data out of range not used")
+            return None
+        return BoomPosition(angle, extension / 100.0, bearing)
+    return None
 
 
 def _stem(
@@ -330,6 +350,7 @@ def _stem(
         multi_tree=multi,
         dbh_mm=dbh * d_factor if dbh is not None else None,
         coordinates=coordinates,
+        boom=_boom(el, warn),
     )
     if kind is None:
         return stem

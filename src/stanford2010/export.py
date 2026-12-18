@@ -8,10 +8,10 @@ import re
 from pathlib import Path
 from typing import Any
 
-from .model import CRANE_TIP, MACHINE, HarvestReport, Stem
+from .model import CRANE_TIP, CRANE_TIP_COMPUTED, MACHINE, HarvestReport, Stem
 from .summary import summarize
 
-_COLORS = {CRANE_TIP: "#2e7d32", MACHINE: "#1565c0"}
+_COLORS = {CRANE_TIP: "#2e7d32", CRANE_TIP_COMPUTED: "#9e9d24", MACHINE: "#1565c0"}
 
 
 def _slug(text: str) -> str:
