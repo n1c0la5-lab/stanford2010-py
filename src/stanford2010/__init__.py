@@ -9,12 +9,23 @@ from .errors import (
     StanfordVersionError,
     StanfordXMLError,
 )
-from .model import Coordinate, HarvestReport, Log, Machine, Product, SpeciesGroup, Stem, Units
+from .model import (
+    BoomPosition,
+    Coordinate,
+    HarvestReport,
+    Log,
+    Machine,
+    Product,
+    SpeciesGroup,
+    Stem,
+    Units,
+)
 from .reader import parse_hpr, read_hpr
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
+    "BoomPosition",
     "Coordinate",
     "HarvestReport",
     "Log",

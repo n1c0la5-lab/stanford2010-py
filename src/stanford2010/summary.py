@@ -6,7 +6,8 @@ import math
 from collections import defaultdict
 from typing import Any
 
-from .model import HarvestReport
+from .crane import check_boom
+from .model import CRANE_TIP, CRANE_TIP_COMPUTED, HarvestReport
 
 
 def _sum_by_category(volume_dicts: list[dict[str, float]]) -> dict[str, float]:
@@ -15,6 +16,39 @@ def _sum_by_category(volume_dicts: list[dict[str, float]]) -> dict[str, float]:
         for category, value in volumes.items():
             parts[category].append(value)
     return {c: round(math.fsum(v), 6) for c, v in sorted(parts.items())}
+
+
+def position_quality(report: HarvestReport) -> dict[str, Any]:
+    """How well do the stem positions support a check against a declared area?
+
+    The rating follows a fixed rule without thresholds:
+
+    * ``none``: no stem has a position (or there are no stems)
+    * ``incomplete``: at least one stem has no position
+    * ``crane_tip``: every stem has a crane tip, and the boom extension is not a constant
+    * ``limited``: every stem has a position, but some only the machine position, or the
+      crane tips rest on an extension that never changes
+    """
+    stems = report.stems
+    used = [s.position.source for s in stems if s.position is not None]
+    boom = check_boom(stems)
+    tips = all(source in (CRANE_TIP, CRANE_TIP_COMPUTED) for source in used)
+    fixed_reach = boom.stems_with_data > 1 and not boom.extension_varies
+    if not used:
+        rating = "none"
+    elif len(used) < len(stems):
+        rating = "incomplete"
+    elif tips and not fixed_reach:
+        rating = "crane_tip"
+    else:
+        rating = "limited"
+    return {
+        "rating": rating,
+        "share_by_source": {c: round(used.count(c) / len(stems), 4) for c in sorted(set(used))},
+        "stems_with_boom_data": boom.stems_with_data,
+        "boom_data_usable": boom.usable,
+        "boom_data_note": boom.reason,
+    }
 
 
 def summarize(report: HarvestReport) -> dict[str, Any]:
@@ -63,6 +97,7 @@ def summarize(report: HarvestReport) -> dict[str, Any]:
             "without_coordinate": without,
             "coordinate_source": dict(sorted(sources.items())),
         },
+        "position_quality": position_quality(report),
         "logs": {
             "total": len(logs),
             "volume_m3_by_category": _sum_by_category([log.volumes_m3 for log in logs]),
@@ -102,6 +137,8 @@ def format_table(summary: dict[str, Any]) -> str:
         f" with logs {st['with_logs']})",
         f"  stems without coordinate: {st['without_coordinate']}"
         f"   position source: {st['coordinate_source'] or 'none'}",
+        f"  position quality: {s['position_quality']['rating']}"
+        + (f"   ({note})" if (note := s["position_quality"]["boom_data_note"]) else ""),
         f"  logs: {s['logs']['total']}   (units in file: diameter {s['units_in_file']['diameter']},"
         f" length {s['units_in_file']['length']}, volume {s['units_in_file']['volume']};"
         f" shown as mm / m / m3)",

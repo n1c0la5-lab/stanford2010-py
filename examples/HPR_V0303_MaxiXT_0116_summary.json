@@ -32,6 +32,15 @@
       "crane_tip": 59
     }
   },
+  "position_quality": {
+    "rating": "crane_tip",
+    "share_by_source": {
+      "crane_tip": 1.0
+    },
+    "stems_with_boom_data": 58,
+    "boom_data_usable": true,
+    "boom_data_note": null
+  },
   "logs": {
     "total": 105,
     "volume_m3_by_category": {

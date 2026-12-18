@@ -9,6 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .area import (
+    DEFAULT_COMPUTED_RADIUS_M,
     DEFAULT_GAP_M,
     DEFAULT_REACH_RADIUS_M,
     DEFAULT_TIP_RADIUS_M,
@@ -47,6 +48,10 @@ def _parser() -> argparse.ArgumentParser:
         help="radius around a machine position in metres (default %(default)s)",
     )  # fmt: skip
     a.add_argument(
+        "--computed-radius", type=float, default=DEFAULT_COMPUTED_RADIUS_M, metavar="M",
+        help="radius around a computed crane tip in metres (default %(default)s)",
+    )  # fmt: skip
+    a.add_argument(
         "--gap", type=float, default=DEFAULT_GAP_M, metavar="M",
         help="close gaps up to about twice this width, in metres (default %(default)s; 0 = off)",
     )  # fmt: skip
@@ -72,6 +77,15 @@ def _parser() -> argparse.ArgumentParser:
     )  # fmt: skip
     v.add_argument("--tip-radius", type=float, default=DEFAULT_TIP_RADIUS_M, metavar="M")
     v.add_argument("--reach-radius", type=float, default=DEFAULT_REACH_RADIUS_M, metavar="M")
+    v.add_argument(
+        "--computed-radius", type=float, default=DEFAULT_COMPUTED_RADIUS_M, metavar="M",
+        help="radius around a computed crane tip in metres (default %(default)s)",
+    )  # fmt: skip
+    v.add_argument(
+        "--crs", default=None, metavar="EPSG:N",
+        help="coordinate system of the declared area, e.g. EPSG:3844 for Stereo 70 "
+        "(default: WGS84 longitude/latitude)",
+    )  # fmt: skip
     return p
 
 
@@ -80,7 +94,12 @@ def _area_command(args: argparse.Namespace) -> int:
     try:
         positions = load_positions(args.files)
         result = build_area(
-            positions, args.tip_radius, args.reach_radius, args.gap, args.producer_country
+            positions,
+            args.tip_radius,
+            args.reach_radius,
+            args.gap,
+            args.producer_country,
+            args.computed_radius,
         )
     except StanfordError as exc:
         print(f"sfr: error: {exc}", file=sys.stderr)
@@ -97,6 +116,7 @@ def _area_command(args: argparse.Namespace) -> int:
     print(f"  position sources: {props['position_sources']}")
     print(
         f"  assumed radii: crane tip {props['tip_radius_m']:g} m, "
+        f"computed tip {props['computed_radius_m']:g} m, "
         f"machine {props['reach_radius_m']:g} m; gap closing {props['gap_m']:g} m"
     )
     if props["stems_without_coordinate"]:
@@ -113,7 +133,13 @@ def _verify_command(args: argparse.Namespace) -> int:
         positions = load_positions(args.files)
         declared = [g for path in args.area for g in load_declared(path)]
         result = verify_positions(
-            positions, declared, args.tolerance, args.tip_radius, args.reach_radius
+            positions,
+            declared,
+            args.tolerance,
+            args.tip_radius,
+            args.reach_radius,
+            args.computed_radius,
+            args.crs,
         )
     except StanfordError as exc:
         print(f"sfr: error: {exc}", file=sys.stderr)
@@ -127,7 +153,8 @@ def _verify_command(args: argparse.Namespace) -> int:
     )
     tol = result["tolerance_m"]
     tol_text = f"{tol:g} m" if isinstance(tol, float | int) else (
-        f"crane tip {tol['crane_tip']:g} m, machine {tol['machine']:g} m"
+        f"crane tip {tol['crane_tip']:g} m, computed tip {tol['crane_tip_computed']:g} m, "
+        f"machine {tol['machine']:g} m"
     )  # fmt: skip
     print(
         f"verify: {result['stems_with_coordinate']} stems with coordinate against "
