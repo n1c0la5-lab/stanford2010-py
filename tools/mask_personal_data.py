@@ -20,6 +20,9 @@ BusinessID      ``000000``
 
 Values that already match the mask are left alone, so the script is idempotent.
 
+The rules live in the package (``stanford2010.anonymize``, also used by
+``sfr export --anonymize``); this script applies them to files in place.
+
 Usage::
 
     python tools/mask_personal_data.py tests/data/HPR_*.hpr          # rewrite in place
@@ -29,93 +32,12 @@ Usage::
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 
-# tag -> regular expression a masked value must match
-MASKED_PATTERNS: dict[str, re.Pattern[str]] = {
-    "FirstName": re.compile(r"(Operator|Contact)"),
-    "LastName": re.compile(r"[0-9]+"),
-    "Email": re.compile(r"(operator|contact)[0-9]+@example\.invalid"),
-    "Phone": re.compile(r"0000000"),
-    "Fax": re.compile(r"0000000"),
-    "Street": re.compile(r"masked"),
-    "City": re.compile(r"masked"),
-    "Province": re.compile(r"masked"),
-    "Country": re.compile(r"masked"),
-    "BusinessName": re.compile(r"Business [0-9]+"),
-    "BusinessID": re.compile(r"000000"),
-}
+from stanford2010.anonymize import MASKED_PATTERNS, find_unmasked, is_masked, mask_text
 
-_TAGS = "|".join(MASKED_PATTERNS)
-_LEAF = re.compile(rf"(<({_TAGS})(?:\s[^>]*)?>)([^<]*)(</\2>)")
-_OPERATOR = re.compile(r"<OperatorDefinition>.*?</OperatorDefinition>", re.DOTALL)
-_OPERATOR_KEY = re.compile(r"<OperatorKey>\s*([0-9]+)\s*</OperatorKey>")
-
-
-def is_masked(tag: str, value: str) -> bool:
-    return MASKED_PATTERNS[tag].fullmatch(value) is not None
-
-
-class _Masker:
-    """Per-file state: stable numbering of distinct values."""
-
-    def __init__(self) -> None:
-        self._seen: dict[tuple[str, str], int] = {}
-
-    def number(self, tag: str, value: str) -> int:
-        group = "Email" if tag == "Email" else tag
-        key = (group, value)
-        if key not in self._seen:
-            self._seen[key] = 1 + sum(1 for g, _ in self._seen if g == group)
-        return self._seen[key]
-
-    def replacement(self, tag: str, value: str, operator: int | None) -> str:
-        if tag == "FirstName":
-            return "Operator" if operator is not None else "Contact"
-        if tag == "LastName":
-            return str(operator if operator is not None else self.number(tag, value))
-        if tag == "Email":
-            n = operator if operator is not None else self.number(tag, value)
-            return f"{'operator' if operator is not None else 'contact'}{n}@example.invalid"
-        if tag in ("Phone", "Fax"):
-            return "0000000"
-        if tag in ("Street", "City", "Province", "Country"):
-            return "masked"
-        if tag == "BusinessName":
-            return f"Business {self.number(tag, value)}"
-        return "000000"  # BusinessID
-
-    def sub(self, text: str, operator: int | None) -> str:
-        def repl(m: re.Match[str]) -> str:
-            tag, value = m.group(2), m.group(3)
-            if not value.strip() or is_masked(tag, value):
-                return m.group(0)
-            return m.group(1) + self.replacement(tag, value, operator) + m.group(4)
-
-        return _LEAF.sub(repl, text)
-
-
-def mask_text(text: str) -> str:
-    masker = _Masker()
-
-    def operator_block(m: re.Match[str]) -> str:
-        key = _OPERATOR_KEY.search(m.group(0))
-        return masker.sub(m.group(0), int(key.group(1)) if key else None)
-
-    text = _OPERATOR.sub(operator_block, text)
-    return masker.sub(text, None)
-
-
-def find_unmasked(text: str) -> list[tuple[str, int]]:
-    """Return (tag, line number) of every text-bearing contact element that is not masked."""
-    out = []
-    for m in _LEAF.finditer(text):
-        tag, value = m.group(2), m.group(3)
-        if value.strip() and not is_masked(tag, value):
-            out.append((tag, text.count("\n", 0, m.start()) + 1))
-    return out
+__all__ = ["MASKED_PATTERNS", "find_unmasked", "is_masked", "mask_text"]
 
 
 def main(argv: list[str]) -> int:

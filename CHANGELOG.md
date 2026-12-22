@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.4.0
+
+- Plausibility rules for boom data (Skogforsk, communication December 2026): more than 5 %
+  `BoomAngle` values exactly 0 discard the angles of the file; an extension with a standard
+  deviation below 1.0 m gives a warning; the unit of `BoomExtension` is reported as an
+  assumption. New fields in `position_quality`: `boom_data_reasons`, `boom_data_warnings`,
+  `boom_angle_zero_share`, `boom_angle_zero_share_threshold`, `boom_extension_spread_m`,
+  `boom_extension_unit`.
+- `sfr export` writes `lot.json` (schema: `schemas/lot.schema.json`); `--with-area` adds
+  `area.geojson` and its size.
+- `sfr export --anonymize` writes `anonymized.hpr` with contact fields and object names masked
+  and leaves object names out of `lot.json`.
+- `HarvestReport` has the new fields `objects` and `source_sha256`.
+
 ## 0.3.0
 
 First release on PyPI.

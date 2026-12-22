@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/n1c0la5-lab/stanford2010-py/blob/main/schemas/lot.schema.json",
+  "title": "stanford2010 lot manifest (lot.json), format version 1.0",
+  "description": "Written by `sfr export`. Own schema of this package; it is not part of StanForD 2010 and has nothing to do with the Skogforsk schemas in tests/schemas/. Volumes are given per volume category and are never added together.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "lot_format",
+    "lot_format_version",
+    "generator",
+    "source",
+    "objects",
+    "machine",
+    "period",
+    "species",
+    "stems",
+    "logs",
+    "volume_m3",
+    "area_ha",
+    "area_geojson",
+    "position_quality",
+    "anonymized",
+    "eudr_reference",
+    "eudr_verification"
+  ],
+  "properties": {
+    "lot_format": { "const": "stanford2010-lot" },
+    "lot_format_version": { "const": "1.0" },
+    "generator": { "type": "string", "pattern": "^stanford2010 [0-9]+\\.[0-9]+\\.[0-9]+" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "stanford_version", "file_created"],
+      "properties": {
+        "file": { "type": "string", "minLength": 1 },
+        "sha256": {
+          "description": "SHA-256 of the source file as stored (compressed or not), lower-case hex.",
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stanford_version": { "type": "string" },
+        "file_created": { "type": ["string", "null"] }
+      }
+    },
+    "objects": {
+      "description": "Harvesting objects (ObjectDefinition) of the file, usually one.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "name", "user_id"],
+        "properties": {
+          "key": { "type": ["string", "null"] },
+          "name": { "description": "null if anonymized", "type": ["string", "null"] },
+          "user_id": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "manufacturer", "model"],
+      "properties": {
+        "category": { "type": ["string", "null"] },
+        "manufacturer": { "type": ["string", "null"] },
+        "model": { "type": ["string", "null"] }
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first_felled", "last_felled"],
+      "properties": {
+        "first_felled": { "type": ["string", "null"] },
+        "last_felled": { "type": ["string", "null"] }
+      }
+    },
+    "species": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "stems", "log_volume_m3_by_category"],
+        "properties": {
+          "name": { "type": "string" },
+          "stems": { "type": "integer", "minimum": 0 },
+          "log_volume_m3_by_category": { "$ref": "#/$defs/volumes" }
+        }
+      }
+    },
+    "stems": { "type": "integer", "minimum": 0 },
+    "logs": { "type": "integer", "minimum": 0 },
+    "volume_m3": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["logs_by_category", "felled_stem_estimates_by_category"],
+      "properties": {
+        "logs_by_category": { "$ref": "#/$defs/volumes" },
+        "felled_stem_estimates_by_category": { "$ref": "#/$defs/volumes" }
+      }
+    },
+    "area_ha": { "type": ["number", "null"], "minimum": 0 },
+    "area_geojson": {
+      "description": "Path of area.geojson relative to lot.json, null if no area was built.",
+      "type": ["string", "null"]
+    },
+    "position_quality": {
+      "description": "Same block as in summary.json.",
+      "type": "object",
+      "required": ["rating", "share_by_source", "boom_data_usable"],
+      "properties": {
+        "rating": { "enum": ["crane_tip", "limited", "incomplete", "none"] },
+        "share_by_source": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "boom_data_usable": { "type": "boolean" }
+      }
+    },
+    "anonymized": { "type": "boolean" },
+    "eudr_reference": {
+      "description": "Always null when written by sfr; filled by the receiving system.",
+      "type": ["string", "null"]
+    },
+    "eudr_verification": {
+      "description": "Always null when written by sfr; filled by the receiving system.",
+      "type": ["string", "null"]
+    }
+  },
+  "$defs": {
+    "volumes": {
+      "description": "Cubic metres per volume category (m3sob, m3sub, ...); categories are never added together.",
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    }
+  }
+}

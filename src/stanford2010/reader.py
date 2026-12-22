@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import gzip
+import hashlib
 import io
 import xml.etree.ElementTree as ET
 import zlib
@@ -10,13 +11,14 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
-from .crane import add_computed_tips
+from .crane import EXTENSION_UNIT_ASSUMED, add_computed_tips
 from .errors import StanfordFormatError, StanfordVersionError, StanfordXMLError
 from .model import (
     CRANE_TIP,
     MACHINE,
     BoomPosition,
     Coordinate,
+    HarvestObject,
     HarvestReport,
     Log,
     Machine,
@@ -63,22 +65,36 @@ class _Warnings:
 def read_hpr(path: str | Path) -> HarvestReport:
     """Read an ``.hpr`` or ``.hprz`` file. Compression is detected by content, not extension."""
     p = Path(path)
+    return parse_hpr(read_file(p), source=p.name)
+
+
+def read_file(path: Path) -> bytes:
+    """The raw bytes of a file, with a clear error if it cannot be read."""
     try:
-        raw = p.read_bytes()
+        return path.read_bytes()
     except OSError as exc:
         raise StanfordXMLError(f"cannot read file: {exc.strerror or exc}") from exc
-    return parse_hpr(raw, source=p.name)
 
 
 def parse_hpr(data: bytes, source: str = "<memory>") -> HarvestReport:
     """Parse the bytes of an ``hpr`` document (gzip is unpacked transparently)."""
-    if data[:2] == _GZIP_MAGIC:
-        data = _gunzip(data)
+    digest = hashlib.sha256(data).hexdigest()
+    root = _parse(document_bytes(data))
+    report = _build(root, source)
+    report.source_sha256 = digest
+    return report
+
+
+def document_bytes(data: bytes) -> bytes:
+    """The XML document: ``data`` itself, or its content if it is gzip-compressed."""
+    return _gunzip(data) if data[:2] == _GZIP_MAGIC else data
+
+
+def _parse(data: bytes) -> ET.Element:
     try:
-        root = ET.fromstring(data)
+        return ET.fromstring(data)
     except ET.ParseError as exc:
         raise StanfordXMLError(f"not well-formed XML: {exc}") from exc
-    return _build(root, source)
 
 
 def _gunzip(data: bytes) -> bytes:
@@ -199,6 +215,15 @@ def _build(root: ET.Element, source: str) -> HarvestReport:
     )
     created = _parse_time(_text(root.find(f"{_NS}HarvestedProductionHeader"), "CreationDate"), warn)
 
+    objects = [
+        HarvestObject(
+            key=_text(el, "ObjectKey"),
+            name=_text(el, "ObjectName"),
+            user_id=_text(el, "ObjectUserID"),
+        )
+        for el in root.iter(f"{_NS}ObjectDefinition")
+    ]
+
     species: dict[str, SpeciesGroup] = {}
     for el in root.iter(f"{_NS}SpeciesGroupDefinition"):
         key, name = _text(el, "SpeciesGroupKey"), _text(el, "SpeciesGroupName")
@@ -244,6 +269,7 @@ def _build(root: ET.Element, source: str) -> HarvestReport:
         products=products,
         stems=stems,
         warnings=warn.as_list(),
+        objects=objects,
     )
 
 
@@ -279,7 +305,11 @@ def _coordinate(el: ET.Element, warn: _Warnings) -> Coordinate | None:
 
 
 def _boom(el: ET.Element, warn: _Warnings) -> BoomPosition | None:
-    """Boom data at felling. Units are fixed by the schema: degrees and centimetres."""
+    """Boom data at felling. Angles in degrees (schema); the extension unit is an ASSUMPTION.
+
+    The extension is read in ``EXTENSION_UNIT_ASSUMED`` (centimetres, as the schema documents),
+    see ``crane.py``.
+    """
     for b in el.findall(f"{_NS}BoomPositioning"):
         if b.get("boomPositioningCategory") != "Felling":
             continue
@@ -291,7 +321,7 @@ def _boom(el: ET.Element, warn: _Warnings) -> BoomPosition | None:
         if not (0 <= angle <= 360 and 0 <= bearing <= 360 and extension > 0):
             warn.add("boom data out of range not used")
             return None
-        return BoomPosition(angle, extension / 100.0, bearing)
+        return BoomPosition(angle, extension * length_factor(EXTENSION_UNIT_ASSUMED), bearing)
     return None
 
 

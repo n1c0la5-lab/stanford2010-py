@@ -6,7 +6,7 @@ import math
 from collections import defaultdict
 from typing import Any
 
-from .crane import check_boom
+from .crane import EXTENSION_UNIT_ASSUMED, MAX_ZERO_ANGLE_SHARE, check_boom
 from .model import CRANE_TIP, CRANE_TIP_COMPUTED, HarvestReport
 
 
@@ -48,6 +48,17 @@ def position_quality(report: HarvestReport) -> dict[str, Any]:
         "stems_with_boom_data": boom.stems_with_data,
         "boom_data_usable": boom.usable,
         "boom_data_note": boom.reason,
+        "boom_data_reasons": boom.reasons,
+        "boom_data_warnings": boom.warnings,
+        "boom_angle_zero_share": round(float(boom.zero_angle_share), 4),
+        "boom_angle_zero_share_threshold": float(MAX_ZERO_ANGLE_SHARE),
+        "boom_extension_spread_m": boom.extension_spread_m,
+        "boom_extension_unit": {
+            "value": EXTENSION_UNIT_ASSUMED,
+            "assumed": True,
+            "note": "centimetres as documented in the StanForD 2010 schema; "
+            "not confirmed for every manufacturer",
+        },
     }
 
 
@@ -122,6 +133,14 @@ def _cell(volumes: dict[str, float], category: str) -> str:
     return f"{volumes[category]:.4f}" if category in volumes else "-"
 
 
+def _boom_lines(quality: dict[str, Any]) -> list[str]:
+    lines = [f"  boom data warning: {w}" for w in quality["boom_data_warnings"]]
+    if quality["stems_with_boom_data"]:
+        unit = quality["boom_extension_unit"]
+        lines.append(f"  boom extension read in {unit['value']} (assumption: {unit['note']})")
+    return lines
+
+
 def format_table(summary: dict[str, Any]) -> str:
     """Human-readable console rendering of :func:`summarize`."""
     s = summary
@@ -139,6 +158,7 @@ def format_table(summary: dict[str, Any]) -> str:
         f"   position source: {st['coordinate_source'] or 'none'}",
         f"  position quality: {s['position_quality']['rating']}"
         + (f"   ({note})" if (note := s["position_quality"]["boom_data_note"]) else ""),
+        *_boom_lines(s["position_quality"]),
         f"  logs: {s['logs']['total']}   (units in file: diameter {s['units_in_file']['diameter']},"
         f" length {s['units_in_file']['length']}, volume {s['units_in_file']['volume']};"
         f" shown as mm / m / m3)",

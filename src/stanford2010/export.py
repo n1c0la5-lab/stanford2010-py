@@ -1,14 +1,19 @@
-"""Writers: GeoJSON (lon/lat order), CSV, JSON."""
+"""Writers: GeoJSON (lon/lat order), CSV, JSON, lot manifest, anonymized copy."""
 
 from __future__ import annotations
 
 import csv
+import io
 import json
 import re
 from pathlib import Path
 from typing import Any
 
+from .anonymize import anonymize_document
+from .errors import StanfordError
+from .lot import build_lot
 from .model import CRANE_TIP, CRANE_TIP_COMPUTED, MACHINE, HarvestReport, Stem
+from .reader import document_bytes
 from .summary import summarize
 
 _COLORS = {CRANE_TIP: "#2e7d32", CRANE_TIP_COMPUTED: "#9e9d24", MACHINE: "#1565c0"}
@@ -132,22 +137,65 @@ def logs_rows(report: HarvestReport) -> tuple[list[str], list[dict[str, object]]
     return cols, rows
 
 
-def _write_csv(path: Path, cols: list[str], rows: list[dict[str, object]]) -> None:
-    with path.open("w", newline="", encoding="utf-8") as fh:
-        writer = csv.DictWriter(fh, fieldnames=cols)
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({k: _fmt(v) for k, v in row.items()})
+def _csv_text(cols: list[str], rows: list[dict[str, object]]) -> str:
+    buffer = io.StringIO(newline="")
+    writer = csv.DictWriter(buffer, fieldnames=cols)
+    writer.writeheader()
+    for row in rows:
+        writer.writerow({k: _fmt(v) for k, v in row.items()})
+    return buffer.getvalue()
 
 
-def export_report(report: HarvestReport, out: Path) -> list[Path]:
-    """Write stems.geojson, stems.csv, logs.csv, summary.json into ``out``."""
-    out.mkdir(parents=True, exist_ok=True)
-    paths = [out / "stems.geojson", out / "stems.csv", out / "logs.csv", out / "summary.json"]
-    paths[0].write_text(
-        json.dumps(to_geojson(report), indent=1, ensure_ascii=False) + "\n", "utf-8"
+def export_report(
+    report: HarvestReport,
+    out: Path,
+    *,
+    source: bytes | None = None,
+    anonymize: bool = False,
+    with_area: bool = False,
+) -> list[Path]:
+    """Write stems.geojson, stems.csv, logs.csv, summary.json and lot.json into ``out``.
+
+    ``with_area`` also writes ``area.geojson`` (default radii; needs the ``[area]`` extra) and
+    puts its size into ``lot.json``. ``anonymize`` needs the raw ``source`` bytes: it writes
+    ``anonymized.hpr`` (contact fields and object names masked, see ``anonymize.py``) and leaves
+    the object names out of ``lot.json``. The other files never contain contact fields.
+    Everything is prepared in memory first; if a step fails, nothing is written.
+    """
+    if anonymize and source is None:
+        raise StanfordError("anonymize needs the bytes of the source file")
+    files: dict[str, str | bytes] = {
+        "stems.geojson": json.dumps(to_geojson(report), indent=1, ensure_ascii=False) + "\n",
+        "stems.csv": _csv_text(*stems_rows(report)),
+        "logs.csv": _csv_text(*logs_rows(report)),
+        "summary.json": json.dumps(summarize(report), indent=2, ensure_ascii=False) + "\n",
+    }
+    area_ha: float | None = None
+    if with_area:
+        from .area import build_area, dumps_geojson, positions_of, require_area_extra
+
+        require_area_extra()
+        area = build_area(positions_of([report]))
+        files["area.geojson"] = dumps_geojson(area.geojson) + "\n"
+        area_ha = area.area_ha
+    if anonymize:
+        assert source is not None
+        files["anonymized.hpr"] = anonymize_document(document_bytes(source))
+    lot = build_lot(
+        report,
+        area_ha=area_ha,
+        area_geojson="area.geojson" if with_area else None,
+        anonymized=anonymize,
     )
-    _write_csv(paths[1], *stems_rows(report))
-    _write_csv(paths[2], *logs_rows(report))
-    paths[3].write_text(json.dumps(summarize(report), indent=2, ensure_ascii=False) + "\n", "utf-8")
+    files["lot.json"] = json.dumps(lot, indent=2, ensure_ascii=False) + "\n"
+
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for name, content in files.items():
+        path = out / name
+        if isinstance(content, bytes):
+            path.write_bytes(content)
+        else:
+            path.write_text(content, "utf-8", newline="")
+        paths.append(path)
     return paths

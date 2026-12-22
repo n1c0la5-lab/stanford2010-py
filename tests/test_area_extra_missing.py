@@ -58,3 +58,14 @@ def test_core_commands_do_not_import_the_extra(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setitem(sys.modules, "shapely", None)
     monkeypatch.setitem(sys.modules, "pyproj", None)
     assert main(["summary", str(XT)]) == 0
+
+
+def test_export_with_area_without_extra_writes_nothing(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], tmp_path: Path
+) -> None:
+    monkeypatch.setitem(sys.modules, "shapely", None)
+    assert main(["export", str(XT), "--out", str(tmp_path / "o"), "--with-area"]) == 1
+    assert "pip install 'stanford2010[area]'" in capsys.readouterr().err
+    assert not (tmp_path / "o").exists()
+    assert main(["export", str(XT), "--out", str(tmp_path / "p")]) == 0  # lot.json needs no extra
+    assert (tmp_path / "p" / "lot.json").exists()

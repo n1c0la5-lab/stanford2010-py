@@ -39,7 +39,8 @@ docker run --rm -v "$PWD:/data:ro" sfr summary my_file.hpr
 
 ```bash
 sfr summary FILE [FILE ...] [--json]        # table (or JSON) on the console
-sfr export  FILE [FILE ...] --out DIR       # stems.geojson, stems.csv, logs.csv, summary.json
+sfr export  FILE [FILE ...] --out DIR       # stems.geojson, stems.csv, logs.csv, summary.json, lot.json
+            [--anonymize] [--with-area]     # + anonymized.hpr / + area.geojson (see below)
 sfr area    FILE [FILE ...] --out DIR       # area.geojson          (needs the [area] extra)
 sfr verify  FILE [FILE ...] --area GEOJSON --out DIR   # verify.geojson, verify.json (needs [area])
 ```
@@ -55,6 +56,7 @@ HPR_V0303_MaxiXT_0116_20240424.hpr  (StanForD 3.3, Komatsu Forest 931XC-3)
   stems: 59  (single-tree 59, multi-tree 0, with logs 59)
   stems without coordinate: 0   position source: {'crane_tip': 59}
   position quality: crane_tip
+  boom extension read in cm (assumption: centimetres as documented in the StanForD 2010 schema; not confirmed for every manufacturer)
   logs: 105   (units in file: diameter mm, length cm, volume m3; shown as mm / m / m3)
   log volume per category (m3, categories are never added together):
     m3 (price)             6.3043
@@ -117,6 +119,30 @@ extension never changes, or if any extension is over 20 m. The test files show w
 | `HPR_V0302_TimberMaticH_020513` (John Deere) | bearing is always 0, extension apparently in mm (schema: cm) | no |
 | `HPR_V0300_TimberMaticH_020125` (John Deere) | none | no |
 
+**Plausibility rules** (from Skogforsk, communication December 2026), applied per file and
+reported in plain words in `summary.json` (`position_quality.boom_data_reasons`) and on the
+console:
+
+- `BoomAngle`: if **more than 5 %** of the angles are exactly 0, the angles of the whole file
+  are discarded (known sensor problem); no tip is computed, the source stays `machine`.
+  Example: `BoomAngle discarded: 6.9 % zero values (threshold 5 %)`. Exactly 5 % is accepted.
+- `BoomExtension`: the same value for every stem is a placeholder, not a measurement (seen as
+  1000 for all stems, or one value per crane model), so no tip is computed. If the extension
+  varies, but with a standard deviation below **1.0 m**, the summary warns
+  (`boom_data_warnings`) and the tips are still computed. Why 1.0 m: in the seven test files
+  the extension is either constant or clearly spread; the only file with measured values in
+  centimetres (`MaxiXT_0116`) has a standard deviation of 1.10 m, and its computed tips lie
+  1.0 m (95 %) from the reported ones. A spread below that error says less than the method's
+  own error. No test file lies in between, so this is a reasoned limit, not a calibrated one.
+- The **unit** of `BoomExtension` is an assumption: centimetres, as the schema documents. It
+  is not confirmed for every manufacturer (one John Deere test file only makes sense in
+  millimetres). The summary says so (`boom_extension_unit`, `"assumed": true`).
+
+A reported crane tip (`crane_tip`, from high-precision GNSS) stays the preferred source;
+`crane_tip_computed` is the bridge for the machines without one. In the Wood Value Trial 2025
+(Skogforsk Arbetsrapport 1272-2026) stump positions recorded with RTK were 0.16 m (Komatsu)
+and 0.23 m (John Deere) off on average, without RTK 1.38 m.
+
 **What has been checked, and what has not.** For the 58 stems of `MaxiXT_0116` that have boom
 data, the computed tip is 0.8 m (median) and 1.0 m (95 %) from the reported one. This confirms
 the formula, not the accuracy in the forest: the machine probably derives its reported tip from
@@ -135,6 +161,51 @@ machine position unless you set `--computed-radius`.
 A file without standard boom data (such as the 2.1 test file) can be rated `crane_tip`
 although its tips rest on a default extension; the summary then says that boom data is missing.
 
+## Lot manifest (`lot.json`)
+
+`sfr export` also writes `lot.json`, a neutral description of the file for other systems
+(an ERP, a sawmill's intake, a due-diligence tool). It is a data format, not an integration.
+
+| Field | Content |
+|-------|---------|
+| `source` | file name, **SHA-256 of the file as stored** (compressed or not), StanForD version, creation date |
+| `objects` | harvesting object(s) of the file: key, name, user ID |
+| `machine`, `period` | as in `summary.json` (first and last felling) |
+| `species` | per species: stems and log volume per category |
+| `stems`, `logs`, `volume_m3` | counts; volumes **per category, never added together** (same figures as `summary.json`) |
+| `area_ha`, `area_geojson` | size of the area and path of `area.geojson`; `null` unless `--with-area` is given |
+| `position_quality` | the block of `summary.json` |
+| `anonymized` | `true` with `--anonymize` (then the object names are `null`) |
+| `eudr_reference`, `eudr_verification` | always `null`: filled by the receiving system |
+
+`--with-area` builds `area.geojson` with the default radii (needs the `[area]` extra). The
+JSON schema is
+[`schemas/lot.schema.json`](https://github.com/n1c0la5-lab/stanford2010-py/blob/main/schemas/lot.schema.json)
+(format version 1.0); an example is
+[`examples/HPR_V0303_MaxiXT_0116_lot.json`](https://github.com/n1c0la5-lab/stanford2010-py/blob/main/examples/HPR_V0303_MaxiXT_0116_lot.json).
+It is this package's own schema and is kept apart from the Skogforsk
+schemas in `tests/schemas/`, which stay unmodified. The tests validate the `lot.json` of all
+seven test files against it and compare the volumes with `summary.json`.
+
+## Anonymized export (`--anonymize`)
+
+`stems.geojson`, `stems.csv`, `logs.csv` and `summary.json` never contain contact data: the
+reader does not take it over. The source file itself does (operator, machine owner, logging
+contractor, forest owner). `sfr export --anonymize` therefore:
+
+- writes `anonymized.hpr`, a copy of the input (unpacked if it was `.hprz`) in which first
+  and last names, e-mail, phone, fax, addresses, business name and business ID are masked,
+  and also the object, sub-object and free-text names (harvesting objects are often named
+  after the forest owner). Only these values change; the copy stays valid against the schema
+  and gives the same summary.
+- leaves the object names out of `lot.json`.
+
+After masking, the copy is parsed again; if any of these fields still carries an unmasked
+value (for example a namespace prefix the text rules do not see), the export stops with an
+error and writes nothing. The test uses a synthetic file with invented values and scans every
+output for them (0 hits). Not masked: IDs such as `MachineUserID` or `OperatorUserID`,
+product names (they may name a buyer) and the file name.
+
 ## Harvest area and origin check
 
 *Needs the optional extra: `pip install "stanford2010[area]"` (shapely >= 2, pyproj).*
@@ -146,6 +217,14 @@ someone has declared. This is a plausibility check on the *place*. It is **not**
 statement, it does not replace the geolocation required by the EU Deforestation Regulation,
 and it knows nothing about ownership, parcels or certification (no cadastre data is used).
 It is meant as a cross-check for operators who have to provide geolocation data anyway.
+
+Since Regulation (EU) 2025/2650 (amending the EUDR, OJ L 2025/2650 of 23.12.2025, CELEX
+32025R2650), a *micro or small primary operator* (Article 2, point 15a: a natural person or a
+micro or small undertaking established in a country classified as low risk, placing on the
+market what it has itself harvested there) may give the postal address of the plots of land
+instead of their geolocation (Article 4a(5)). The area computed here is an independent
+cross-check of where the trees were cut. It does not replace a geolocation where one is
+required, and it is not a statement about who must provide what.
 
 ### `sfr area`
 
@@ -318,6 +397,9 @@ pip install -e ".[dev,area]"     # ".[dev]" alone also works: the area tests are
 ruff check . && ruff format --check . && mypy && pytest
 python tools/reference_counts.py tests/data/HPR_*.hpr
 ```
+
+`tools/mask_personal_data.py` applies the masking rules of `stanford2010.anonymize` to test
+files in place (`--check` only reports).
 
 The expected values in `tests/test_reference_values.py` come from `tools/reference_counts.py`,
 which counts with regular expressions and with `xml.etree` and does not import the package.

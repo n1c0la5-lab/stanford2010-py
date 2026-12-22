@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stanford2010"
-version = "0.3.0"
+version = "0.4.0"
 description = "Read StanForD 2010 harvester files (.hpr, .hprz): stems, logs, GeoJSON map, summary."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -28,7 +28,7 @@ dependencies = []
 
 [project.optional-dependencies]
 area = ["shapely>=2", "pyproj>=3"]
-dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "types-shapely", "xmlschema>=4"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6", "mypy>=1.10", "types-shapely", "xmlschema>=4", "jsonschema>=4", "types-jsonschema"]
 
 [project.urls]
 Homepage = "https://github.com/n1c0la5-lab/stanford2010-py"

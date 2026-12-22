@@ -38,6 +38,15 @@ class Machine:
 
 
 @dataclass(frozen=True, slots=True)
+class HarvestObject:
+    """A harvesting object (``ObjectDefinition``): the job or lot the stems belong to."""
+
+    key: str | None
+    name: str | None
+    user_id: str | None
+
+
+@dataclass(frozen=True, slots=True)
 class SpeciesGroup:
     key: str
     name: str
@@ -71,7 +80,7 @@ class BoomPosition:
     """Boom at felling. Angles in degrees: the bearing from north, the angle from the bearing."""
 
     angle_deg: float
-    #: The value in the file read as centimetres (schema); see ``crane.py`` for the checks.
+    #: The value in the file read as centimetres (schema; an assumption, see ``crane.py``).
     extension_m: float
     machine_bearing_deg: float
 
@@ -128,6 +137,10 @@ class HarvestReport:
     products: dict[str, Product]
     stems: list[Stem]
     warnings: list[str] = field(default_factory=list)
+    #: Harvesting objects defined in the file (usually one).
+    objects: list[HarvestObject] = field(default_factory=list)
+    #: SHA-256 (hex) of the bytes that were read: the file as stored, compressed or not.
+    source_sha256: str | None = None
 
     @property
     def logs(self) -> list[Log]:

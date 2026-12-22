@@ -28,7 +28,7 @@ def test_summary_json_multiple_files(capsys: pytest.CaptureFixture[str]) -> None
 def test_export_single_file(tmp_path: Path) -> None:
     assert main(["export", str(XT), "--out", str(tmp_path)]) == 0
     assert sorted(p.name for p in tmp_path.iterdir()) == [
-        "logs.csv", "stems.csv", "stems.geojson", "summary.json",
+        "logs.csv", "lot.json", "stems.csv", "stems.geojson", "summary.json",
     ]  # fmt: skip
     with (tmp_path / "stems.csv").open(newline="", encoding="utf-8") as fh:
         rows = list(csv.DictReader(fh))
