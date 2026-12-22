@@ -39,7 +39,17 @@
     },
     "stems_with_boom_data": 58,
     "boom_data_usable": true,
-    "boom_data_note": null
+    "boom_data_note": null,
+    "boom_data_reasons": [],
+    "boom_data_warnings": [],
+    "boom_angle_zero_share": 0.0,
+    "boom_angle_zero_share_threshold": 0.05,
+    "boom_extension_spread_m": 1.0978,
+    "boom_extension_unit": {
+      "value": "cm",
+      "assumed": true,
+      "note": "centimetres as documented in the StanForD 2010 schema; not confirmed for every manufacturer"
+    }
   },
   "logs": {
     "total": 105,

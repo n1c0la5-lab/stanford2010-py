@@ -125,3 +125,10 @@ def test_lot_schema_is_kept_apart_from_the_skogforsk_schemas() -> None:
     assert (ROOT / "schemas" / "lot.schema.json").is_file()
     assert not list((ROOT / "tests" / "schemas").rglob("*.json"))
     assert "not part of StanForD 2010" in SCHEMA["description"]
+
+
+@pytest.mark.parametrize("name", ["summary", "lot"])
+def test_examples_are_what_export_writes(name: str, tmp_path: Path) -> None:
+    export(XT, tmp_path)
+    example = ROOT / "examples" / f"HPR_V0303_MaxiXT_0116_{name}.json"
+    assert json.loads(example.read_text()) == json.loads((tmp_path / f"{name}.json").read_text())
