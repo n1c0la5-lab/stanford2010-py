@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+- `sfr export --anonymize` masks the contact fields only. Object and sub-object names and
+  `TextFromMachine` are kept, in `anonymized.hpr` and in `lot.json` (0.4.0 masked them and left
+  the object names out of `lot.json`).
+
 ## 0.4.0
 
 - Plausibility rules for boom data (Skogforsk, communication December 2026): more than 5 %

@@ -175,7 +175,7 @@ although its tips rest on a default extension; the summary then says that boom d
 | `stems`, `logs`, `volume_m3` | counts; volumes **per category, never added together** (same figures as `summary.json`) |
 | `area_ha`, `area_geojson` | size of the area and path of `area.geojson`; `null` unless `--with-area` is given |
 | `position_quality` | the block of `summary.json` |
-| `anonymized` | `true` with `--anonymize` (then the object names are `null`) |
+| `anonymized` | `true` with `--anonymize` (an anonymized copy was written; object names stay) |
 | `eudr_reference`, `eudr_verification` | always `null`: filled by the receiving system |
 
 `--with-area` builds `area.geojson` with the default radii (needs the `[area]` extra). The
@@ -194,11 +194,13 @@ reader does not take it over. The source file itself does (operator, machine own
 contractor, forest owner). `sfr export --anonymize` therefore:
 
 - writes `anonymized.hpr`, a copy of the input (unpacked if it was `.hprz`) in which first
-  and last names, e-mail, phone, fax, addresses, business name and business ID are masked,
-  and also the object, sub-object and free-text names (harvesting objects are often named
-  after the forest owner). Only these values change; the copy stays valid against the schema
-  and gives the same summary.
-- leaves the object names out of `lot.json`.
+  and last names, e-mail, phone, fax, addresses, business name and business ID are masked.
+  Only these values change; the copy stays valid against the schema and gives the same
+  summary.
+- keeps the object and sub-object names and the operator's free text (`TextFromMachine`), in
+  the copy and in `lot.json`. They name the stand or compartment and the cut, which are often
+  public anyway, and make the copy useful. If an object is named after a person, rename it
+  at the source before passing the file on.
 
 After masking, the copy is parsed again; if any of these fields still carries an unmasked
 value (for example a namespace prefix the text rules do not see), the export stops with an

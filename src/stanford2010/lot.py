@@ -40,8 +40,8 @@ def build_lot(
 ) -> dict[str, Any]:
     """The manifest as a JSON-serialisable dict.
 
-    With ``anonymized`` the object names are left out (``null``): harvesting objects are often
-    named after the forest owner.
+    ``anonymized`` only records that an anonymized copy was written; the object names stay,
+    as in the copy itself.
     """
     summary = summarize(report)
     by_species: dict[str, list[dict[str, float]]] = defaultdict(list)
@@ -60,10 +60,7 @@ def build_lot(
             "stanford_version": report.version,
             "file_created": summary["file_created"],
         },
-        "objects": [
-            {"key": o.key, "name": None if anonymized else o.name, "user_id": o.user_id}
-            for o in report.objects
-        ],
+        "objects": [{"key": o.key, "name": o.name, "user_id": o.user_id} for o in report.objects],
         "machine": summary["machine"],
         "period": {
             "first_felled": summary["period"]["first_felled"],

@@ -23,7 +23,7 @@ from .model import (
 )
 from .reader import parse_hpr, read_hpr
 
-__version__ = "0.4.0"
+__version__ = "0.4.1"
 
 __all__ = [
     "BoomPosition",
