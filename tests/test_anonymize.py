@@ -1,7 +1,8 @@
 """Gate: ``sfr export --anonymize`` leaves no personal value of the input in any output.
 
 The test files are already masked, so a synthetic file is made from ``HPR_V0303_MaxiXT_0116``
-with invented, obviously fictitious personal values in the contact fields and object names.
+with invented, obviously fictitious personal values in the contact fields. Object and
+sub-object names get invented values too: they must come through unchanged.
 """
 
 from __future__ import annotations
@@ -39,9 +40,10 @@ INVENTED_EMPTY = {
 }
 OPERATOR = ("Testfahrer", "Beispiel", "testfahrer.beispiel@fiktiv.example")
 BUSINESS = "Beispielforst Fiktiv GmbH"
-OBJECT = "Wald Testbesitzerin Musterfrau"
-SUB_OBJECT = "Parzelle Musterfrau"
-PERSONAL = {*INVENTED_EMPTY.values(), *OPERATOR, BUSINESS, OBJECT, SUB_OBJECT}
+#: Not personal: kept by --anonymize (decision 2026-12-22, they name stand and cut).
+OBJECT = "Abteilung 412 b"
+SUB_OBJECT = "Endnutzung Nordhang"
+PERSONAL = {*INVENTED_EMPTY.values(), *OPERATOR, BUSINESS}
 #: Single words that must not survive either (catches partial copies).
 WORDS = {
     "Testbesitzerin",
@@ -109,17 +111,19 @@ def source(tmp_path: Path) -> Path:
 def test_synthetic_file_carries_every_invented_value(source: Path) -> None:
     """Precondition: the input really holds the values the scan looks for."""
     assert personal_values(source.read_bytes()) == PERSONAL
+    assert parse_hpr(source.read_bytes()).objects[0].name == OBJECT
+    copy = source.parent / "copy"
+    copy.mkdir()
+    (copy / "in.hpr").write_bytes(source.read_bytes())
+    assert len(hits(copy)) == len(PERSONAL | WORDS)  # the scan finds every value when it is there
     assert xmlschema.XMLSchema10(str(SCHEMA_33), allow="local").is_valid(str(source))
 
 
-def test_without_anonymize_the_scan_finds_the_object_name(source: Path, tmp_path: Path) -> None:
-    """The scan can say yes: lot.json names the object unless --anonymize is given."""
+def test_without_anonymize_no_copy_and_no_contact_data(source: Path, tmp_path: Path) -> None:
     out = tmp_path / "plain"
     assert main(["export", str(source), "--out", str(out)]) == 0
     assert not (out / "anonymized.hpr").exists()
-    found = hits(out)
-    assert found and all(f.startswith("lot.json: ") for f in found)
-    assert f"lot.json: {OBJECT}" in found
+    assert hits(out) == []
 
 
 def test_anonymized_export_contains_no_personal_value(source: Path, tmp_path: Path) -> None:
@@ -131,7 +135,10 @@ def test_anonymized_export_contains_no_personal_value(source: Path, tmp_path: Pa
     ]  # fmt: skip
     assert hits(out) == []
     lot = json.loads((out / "lot.json").read_text())
-    assert lot["anonymized"] is True and lot["objects"][0]["name"] is None
+    assert lot["anonymized"] is True and lot["objects"][0]["name"] == OBJECT
+    copy = (out / "anonymized.hpr").read_text()
+    assert f"<ObjectName>{OBJECT}</ObjectName>" in copy
+    assert f"<SubObjectName>{SUB_OBJECT}</SubObjectName>" in copy
 
 
 def test_anonymized_copy_is_valid_and_keeps_the_data(source: Path, tmp_path: Path) -> None:

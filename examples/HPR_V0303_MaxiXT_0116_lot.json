@@ -1,7 +1,7 @@
 {
   "lot_format": "stanford2010-lot",
   "lot_format_version": "1.0",
-  "generator": "stanford2010 0.4.0",
+  "generator": "stanford2010 0.4.1",
   "source": {
     "file": "HPR_V0303_MaxiXT_0116_20240424.hpr",
     "sha256": "1b78a3659c66b676f51da2247593a7136bd0249c72d15db1bb81a6f63db18bb9",

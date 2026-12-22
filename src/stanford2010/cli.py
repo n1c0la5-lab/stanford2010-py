@@ -37,8 +37,8 @@ def _parser() -> argparse.ArgumentParser:
     e.add_argument("--out", required=True, type=Path, help="output folder")
     e.add_argument(
         "--anonymize", action="store_true",
-        help="also write anonymized.hpr (names, e-mail, phone, addresses, business name/ID "
-        "and object names masked) and leave object names out of lot.json",
+        help="also write anonymized.hpr with names, e-mail, phone, addresses and business "
+        "name/ID masked (object names and operator notes are kept)",
     )  # fmt: skip
     e.add_argument(
         "--with-area", action="store_true",

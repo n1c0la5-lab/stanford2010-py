@@ -52,7 +52,7 @@
         "required": ["key", "name", "user_id"],
         "properties": {
           "key": { "type": ["string", "null"] },
-          "name": { "description": "null if anonymized", "type": ["string", "null"] },
+          "name": { "description": "object name as in the file, also when anonymized", "type": ["string", "null"] },
           "user_id": { "type": ["string", "null"] }
         }
       }

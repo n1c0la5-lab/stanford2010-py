@@ -19,10 +19,10 @@ BusinessName    ``Business <n>`` (order of first appearance per file)
 BusinessID      ``000000``
 ==============  ===================================================
 
-Free-text names (:func:`anonymize_text` only): ``ObjectName`` and ``SubObjectName`` become
-``Object <n>`` / ``Sub-object <n>``, ``TextFromMachine`` becomes ``masked``. These are no
-contact fields, but harvesting objects are often named after the forest owner, and the test
-files show person-like object names.
+Deliberately left as they are: ``ObjectName``, ``SubObjectName`` and ``TextFromMachine``.
+They name the harvesting object and its cut (often a stand or compartment name that is public
+anyway) and carry the operator's notes; masking them would take away what makes the copy
+useful. A file whose object is named after a person must be renamed at the source.
 
 Values that already match the mask are left alone, so masking is idempotent.
 """
@@ -48,13 +48,7 @@ MASKED_PATTERNS: dict[str, re.Pattern[str]] = {
     "BusinessName": re.compile(r"Business [0-9]+"),
     "BusinessID": re.compile(r"000000"),
 }
-#: Free-text names masked by :func:`anonymize_text` in addition to the contact fields.
-NAME_PATTERNS: dict[str, re.Pattern[str]] = {
-    "ObjectName": re.compile(r"Object [0-9]+"),
-    "SubObjectName": re.compile(r"Sub-object [0-9]+"),
-    "TextFromMachine": re.compile(r"masked"),
-}
-_ALL_PATTERNS = {**MASKED_PATTERNS, **NAME_PATTERNS}
+_ALL_PATTERNS = MASKED_PATTERNS
 
 _OPERATOR = re.compile(r"<OperatorDefinition>.*?</OperatorDefinition>", re.DOTALL)
 _OPERATOR_KEY = re.compile(r"<OperatorKey>\s*([0-9]+)\s*</OperatorKey>")
@@ -66,7 +60,6 @@ def _leaf(tags: list[str]) -> re.Pattern[str]:
 
 
 _CONTACT_LEAF = _leaf(list(MASKED_PATTERNS))
-_NAME_LEAF = _leaf(list(NAME_PATTERNS))
 
 
 def is_masked(tag: str, value: str) -> bool:
@@ -95,14 +88,10 @@ class _Masker:
             return f"{'operator' if operator is not None else 'contact'}{n}@example.invalid"
         if tag in ("Phone", "Fax"):
             return "0000000"
-        if tag in ("Street", "City", "Province", "Country", "TextFromMachine"):
+        if tag in ("Street", "City", "Province", "Country"):
             return "masked"
         if tag == "BusinessName":
             return f"Business {self.number(tag, value)}"
-        if tag == "ObjectName":
-            return f"Object {self.number(tag, value)}"
-        if tag == "SubObjectName":
-            return f"Sub-object {self.number(tag, value)}"
         return "000000"  # BusinessID
 
     def sub(self, pattern: re.Pattern[str], text: str, operator: int | None) -> str:
@@ -128,8 +117,8 @@ def mask_text(text: str) -> str:
 
 
 def anonymize_text(text: str) -> str:
-    """Mask the contact fields and the free-text names of harvesting objects."""
-    return _Masker().sub(_NAME_LEAF, mask_text(text), None)
+    """Mask the contact fields; object names and operator notes stay (see module docstring)."""
+    return mask_text(text)
 
 
 def find_unmasked(text: str) -> list[tuple[str, int]]:

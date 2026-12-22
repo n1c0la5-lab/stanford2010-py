@@ -158,8 +158,8 @@ def export_report(
 
     ``with_area`` also writes ``area.geojson`` (default radii; needs the ``[area]`` extra) and
     puts its size into ``lot.json``. ``anonymize`` needs the raw ``source`` bytes: it writes
-    ``anonymized.hpr`` (contact fields and object names masked, see ``anonymize.py``) and leaves
-    the object names out of ``lot.json``. The other files never contain contact fields.
+    ``anonymized.hpr`` (contact fields masked, see ``anonymize.py``). The other files never
+    contain contact fields.
     Everything is prepared in memory first; if a step fails, nothing is written.
     """
     if anonymize and source is None:
