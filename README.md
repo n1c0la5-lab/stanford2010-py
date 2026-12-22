@@ -1,5 +1,11 @@
 # stanford2010-py
 
+[![CI](https://github.com/n1c0la5-lab/stanford2010-py/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/n1c0la5-lab/stanford2010-py/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/n1c0la5-lab/stanford2010-py/badges/coverage.json)](https://github.com/n1c0la5-lab/stanford2010-py/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/stanford2010)](https://pypi.org/project/stanford2010/)
+[![Python](https://img.shields.io/pypi/pyversions/stanford2010)](https://pypi.org/project/stanford2010/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 Read **StanForD 2010** harvester files (`.hpr`, `.hprz`) in Python: get a map of the felled
 stems (GeoJSON), tables of stems and logs (CSV) and a summary — with no dependencies beyond
 the standard library. An optional extra derives the harvested area from the stem positions and
