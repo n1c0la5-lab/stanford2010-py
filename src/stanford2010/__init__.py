@@ -12,6 +12,7 @@ from .errors import (
 from .model import (
     BoomPosition,
     Coordinate,
+    HarvestObject,
     HarvestReport,
     Log,
     Machine,
@@ -22,11 +23,12 @@ from .model import (
 )
 from .reader import parse_hpr, read_hpr
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "BoomPosition",
     "Coordinate",
+    "HarvestObject",
     "HarvestReport",
     "Log",
     "Machine",

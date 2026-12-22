@@ -19,7 +19,7 @@ from .area import (
 )
 from .errors import StanfordError
 from .export import export_report
-from .reader import read_hpr
+from .reader import parse_hpr, read_file, read_hpr
 from .summary import format_table, summarize
 
 
@@ -30,9 +30,21 @@ def _parser() -> argparse.ArgumentParser:
     s = sub.add_parser("summary", help="print a summary of one or more .hpr/.hprz files")
     s.add_argument("files", nargs="+", type=Path)
     s.add_argument("--json", action="store_true", help="print JSON instead of a table")
-    e = sub.add_parser("export", help="write stems.geojson, stems.csv, logs.csv, summary.json")
+    e = sub.add_parser(
+        "export", help="write stems.geojson, stems.csv, logs.csv, summary.json, lot.json"
+    )
     e.add_argument("files", nargs="+", type=Path)
     e.add_argument("--out", required=True, type=Path, help="output folder")
+    e.add_argument(
+        "--anonymize", action="store_true",
+        help="also write anonymized.hpr (names, e-mail, phone, addresses, business name/ID "
+        "and object names masked) and leave object names out of lot.json",
+    )  # fmt: skip
+    e.add_argument(
+        "--with-area", action="store_true",
+        help="also write area.geojson with the default radii and put its size into lot.json "
+        "(needs stanford2010[area])",
+    )  # fmt: skip
     a = sub.add_parser(
         "area",
         help="harvest area from stem positions -> area.geojson (needs stanford2010[area])",
@@ -214,8 +226,11 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     for f, d in zip(args.files, dirs, strict=True):
         try:
-            report = read_hpr(f)
-            paths = export_report(report, d)
+            raw = read_file(f)
+            report = parse_hpr(raw, source=f.name)
+            paths = export_report(
+                report, d, source=raw, anonymize=args.anonymize, with_area=args.with_area
+            )
         except StanfordError as exc:
             print(f"sfr: error: {f.name}: {exc}", file=sys.stderr)
             failed += 1

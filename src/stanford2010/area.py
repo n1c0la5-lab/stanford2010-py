@@ -99,21 +99,28 @@ def load_positions(files: Sequence[Path]) -> StemPositions:
     A file that cannot be read raises (the caller must not build an area from the rest:
     that would silently shrink it).
     """
-    points: list[StemPoint] = []
-    total = without = 0
+    reports: list[HarvestReport] = []
     for f in files:
         try:
-            report: HarvestReport = read_hpr(f)
+            reports.append(read_hpr(f))
         except StanfordError as exc:
             raise StanfordAreaError(f"{f.name}: {exc}") from exc
+    return positions_of(reports)
+
+
+def positions_of(reports: Sequence[HarvestReport]) -> StemPositions:
+    """Stem positions of reports that have already been read (``source`` names the file)."""
+    points: list[StemPoint] = []
+    total = without = 0
+    for report in reports:
         for stem in report.stems:
             total += 1
             pos = stem.position
             if pos is None:
                 without += 1
                 continue
-            points.append(StemPoint(stem.key, pos.lon, pos.lat, pos.source, f.name))
-    return StemPositions(points, total, without, [f.name for f in files])
+            points.append(StemPoint(stem.key, pos.lon, pos.lat, pos.source, report.source))
+    return StemPositions(points, total, without, [r.source for r in reports])
 
 
 def utm_epsg(lon: float, lat: float) -> int:
