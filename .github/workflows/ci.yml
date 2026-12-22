@@ -41,13 +41,56 @@ jobs:
           SFR_REQUIRE_AREA: "1"
         run: |
           set -o pipefail
-          pytest -q -rs | tee pytest.log
+          pytest -q -rs --cov --cov-report=json | tee pytest.log
           if grep -Eq "SKIPPED|skipped" pytest.log; then
             echo "::error::tests were skipped in the [area] leg"; exit 1
           fi
           grep -E "^[0-9]+ passed" pytest.log
       - name: Check test data integrity and reference counts
         run: python tools/reference_counts.py tests/data/HPR_*.hpr
+      - name: Keep the coverage report (one leg is enough)
+        if: ${{ matrix.python-version == '3.12' && contains(matrix.extras, 'area') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage.json
+          if-no-files-found: error
+
+  coverage-badge:
+    # Writes the coverage figure to the `badges` branch; the README badge reads it via shields.io.
+    # No external coverage service and no token beyond GITHUB_TOKEN.
+    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: coverage
+      - name: Write shields.io endpoint file
+        run: |
+          python - <<'PY'
+          import json
+          pct = json.load(open("coverage.json"))["totals"]["percent_covered"]
+          color = "brightgreen" if pct >= 90 else "green" if pct >= 80 else "yellow" if pct >= 70 else "red"
+          badge = {"schemaVersion": 1, "label": "coverage", "message": f"{pct:.0f}%", "color": color}
+          json.dump(badge, open("badge.json", "w"))
+          print(badge)
+          PY
+      - name: Push to the badges branch
+        env:
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir site && cd site
+          git init -q -b badges
+          cp ../badge.json coverage.json
+          git add coverage.json
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "coverage badge for ${GITHUB_SHA::7}"
+          git push -q --force "https://x-access-token:${TOKEN}@github.com/${REPO}.git" badges
 
   docker:
     runs-on: ubuntu-latest
